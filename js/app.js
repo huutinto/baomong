@@ -72,7 +72,8 @@
   }
   function hostSendTo(p) {
     const S = host.game;
-    const msg = { t: 'state', lobby: lobbyInfo(), view: S ? E.viewFor(S, p.id) : null, remaining: S && S.timerEnd ? S.timerEnd - Date.now() : null };
+    host.seqc = ((host.seqc || 0) + 1) % 1000;
+    const msg = { t: 'state', seq: Date.now() * 1000 + host.seqc, lobby: lobbyInfo(), view: S ? E.viewFor(S, p.id) : null, remaining: S && S.timerEnd ? S.timerEnd - Date.now() : null };
     if (p.id === pid) receive(msg);
     else if (p.connId) host.net.send(p.connId, msg);
   }
@@ -143,6 +144,7 @@
     else if (app.net) app.net.send({ t: 'act', pid, a });
   }
   function receive(msg) {
+    if (msg.seq) { if (app.lastSeq && msg.seq < app.lastSeq) return; app.lastSeq = msg.seq; }
     const prev = app.V;
     app.lobby = msg.lobby; app.V = msg.view;
     app.localEnd = msg.remaining != null ? Date.now() + msg.remaining : null;
@@ -192,7 +194,7 @@
           <div class="status-line">${esc(app.status)}</div>
         </div>
         <div class="home-links"><a id="rulesLink">Luật chơi</a></div>
-        ${(!Net.isLocal && typeof Peer === 'undefined') ? '<div class="status-line">Không tải được thư viện PeerJS (kiểm tra mạng). Game chỉ chạy được ở chế độ thử nhiều tab.</div>' : ''}
+        ${(!Net.isLocal && typeof mqtt === 'undefined') ? '<div class="status-line">Không tải được thư viện kết nối (kiểm tra mạng rồi tải lại trang).</div>' : ''}
       </div>
     </div>${rulesModal()}`;
     const nm = document.getElementById('nm');
