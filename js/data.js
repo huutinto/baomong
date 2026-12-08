@@ -1,93 +1,137 @@
-// Dữ liệu lá bài. Đổi tên nhân vật / địa điểm / hung khí ở đây.
+// Dữ liệu lá bài. Đổi tên nhân vật / địa điểm / hung khí ở đây. "box" = vùng cắt trong ảnh lưới [x0, x1, y0, y1].
 window.GAME_DATA = {
  "sheets": {
   "char1": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075317_a612bcb3-8551-494f-b760-b9abae0fb2fe.png",
-   "local": "assets/char1.png"
+   "local": "assets/char1.png",
+   "w": 1360,
+   "h": 2048
   },
   "loc2": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075546_f2e3a489-1991-4d0c-a91a-bb49b1c3e0f5.png",
-   "local": "assets/loc2.png"
+   "local": "assets/loc2.png",
+   "w": 2048,
+   "h": 1360
   },
   "weap2": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075546_25ebe3c5-0e80-4ae8-8d52-239a1d0aa456.png",
-   "local": "assets/weap2.png"
+   "local": "assets/weap2.png",
+   "w": 2048,
+   "h": 2048
   },
   "weap3": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075548_5d78b364-a915-4d88-856b-7f1c9875cabd.png",
-   "local": "assets/weap3.png"
+   "local": "assets/weap3.png",
+   "w": 2048,
+   "h": 2048
   },
   "vis3": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075547_43cae12c-8ab3-4a81-8f5e-bf2aa63a486f.png",
-   "local": "assets/vis3.png"
+   "local": "assets/vis3.png",
+   "w": 1360,
+   "h": 2048
   },
   "char2": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075713_bd97f7cd-7f35-4107-bfdb-60544d0c9dae.png",
-   "local": "assets/char2.png"
+   "local": "assets/char2.png",
+   "w": 1360,
+   "h": 2048
   },
   "char3": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075713_34957cf9-d7dd-41f5-ae72-5794b67ea713.png",
-   "local": "assets/char3.png"
+   "local": "assets/char3.png",
+   "w": 1360,
+   "h": 2048
   },
   "loc1": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075715_10e6384a-d1a3-499c-8017-b22e3c2b0f48.png",
-   "local": "assets/loc1.png"
+   "local": "assets/loc1.png",
+   "w": 2048,
+   "h": 1360
   },
   "loc3": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075712_c49decbc-979a-49e6-b40f-49eaabb7d451.png",
-   "local": "assets/loc3.png"
+   "local": "assets/loc3.png",
+   "w": 2048,
+   "h": 1360
   },
   "weap1": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075812_3ed83d61-dcfd-4bb4-85e1-c824f08e8e90.png",
-   "local": "assets/weap1.png"
+   "local": "assets/weap1.png",
+   "w": 2048,
+   "h": 2048
   },
   "vis1": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075813_03c2bb03-a533-4d0e-9014-46f827b6ec1c.png",
-   "local": "assets/vis1.png"
+   "local": "assets/vis1.png",
+   "w": 1360,
+   "h": 2048
   },
   "vis2": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075813_4fac6427-df11-4e18-89e2-97ba935ed4cf.png",
-   "local": "assets/vis2.png"
+   "local": "assets/vis2.png",
+   "w": 1360,
+   "h": 2048
   },
   "vis4": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_075812_11884f50-d6af-4152-9e3c-c524e9084021.png",
-   "local": "assets/vis4.png"
+   "local": "assets/vis4.png",
+   "w": 1360,
+   "h": 2048
   },
   "vis5": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_080026_fa888b49-c801-40f6-997c-0b8c7dbd9cd7.png",
-   "local": "assets/vis5.png"
+   "local": "assets/vis5.png",
+   "w": 1360,
+   "h": 2048
   },
   "vis6": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_080028_29040748-6e3d-4a6e-b808-695b72819578.png",
-   "local": "assets/vis6.png"
+   "local": "assets/vis6.png",
+   "w": 1360,
+   "h": 2048
   },
   "vis7": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_080027_ef98c626-0937-4175-b696-1591bdbb50ad.png",
-   "local": "assets/vis7.png"
+   "local": "assets/vis7.png",
+   "w": 1360,
+   "h": 2048
   },
   "cover": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_080025_43888a6c-e8af-44ae-b585-e531bbac036e.png",
-   "local": "assets/cover.png"
+   "local": "assets/cover.png",
+   "w": 2048,
+   "h": 1152
   },
   "vc1": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_100123_13a8059d-9630-41a9-825e-7c1095ad9fc6.png",
-   "local": "assets/vc1.png"
+   "local": "assets/vc1.png",
+   "w": 1360,
+   "h": 2048
   },
   "vc2": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_100122_963051b5-bc06-4e9c-b880-500059197fdf.png",
-   "local": "assets/vc2.png"
+   "local": "assets/vc2.png",
+   "w": 1360,
+   "h": 2048
   },
   "vc3": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_100123_b017b00e-430c-4025-89f9-027bf0983df1.png",
-   "local": "assets/vc3.png"
+   "local": "assets/vc3.png",
+   "w": 1360,
+   "h": 2048
   },
   "vc4": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_100122_28d98fc5-24ec-43f1-919f-de5b5dbf98ee.png",
-   "local": "assets/vc4.png"
+   "local": "assets/vc4.png",
+   "w": 1360,
+   "h": 2048
   },
   "vc5": {
    "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_100410_d6d07272-1348-4ca9-9cee-a2a4bb0bf5a9.png",
-   "local": "assets/vc5.png"
+   "local": "assets/vc5.png",
+   "w": 1360,
+   "h": 2048
   }
  },
  "char": [
@@ -98,7 +142,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 0,
    "row": 0,
-   "desc": "Chủ phủ, giàu có và lạnh lùng"
+   "desc": "Chủ phủ, giàu có và lạnh lùng",
+   "box": [
+    0.0082,
+    0.4918,
+    0.0075,
+    0.4925
+   ]
   },
   {
    "id": "c1",
@@ -107,7 +157,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 1,
    "row": 0,
-   "desc": "Vợ cả, nắm hết chìa khóa trong nhà"
+   "desc": "Vợ cả, nắm hết chìa khóa trong nhà",
+   "box": [
+    0.5075,
+    0.9911,
+    0.0075,
+    0.4925
+   ]
   },
   {
    "id": "c2",
@@ -116,7 +172,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 0,
    "row": 1,
-   "desc": "Vợ lẽ trẻ đẹp, nụ cười đen nhánh"
+   "desc": "Vợ lẽ trẻ đẹp, nụ cười đen nhánh",
+   "box": [
+    0.0082,
+    0.4918,
+    0.507,
+    0.992
+   ]
   },
   {
    "id": "c3",
@@ -125,7 +187,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 1,
    "row": 1,
-   "desc": "Con trai trưởng, du học Tây về"
+   "desc": "Con trai trưởng, du học Tây về",
+   "box": [
+    0.5075,
+    0.9911,
+    0.507,
+    0.992
+   ]
   },
   {
    "id": "c4",
@@ -134,7 +202,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 0,
    "row": 0,
-   "desc": "Con gái út, luôn ôm một cuốn sổ"
+   "desc": "Con gái út, luôn ôm một cuốn sổ",
+   "box": [
+    0.006,
+    0.4918,
+    0.006,
+    0.493
+   ]
   },
   {
    "id": "c5",
@@ -143,7 +217,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 1,
    "row": 0,
-   "desc": "Thầy dạy chữ Nho trong phủ"
+   "desc": "Thầy dạy chữ Nho trong phủ",
+   "box": [
+    0.5075,
+    0.9933,
+    0.006,
+    0.493
+   ]
   },
   {
    "id": "c6",
@@ -152,7 +232,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 0,
    "row": 1,
-   "desc": "Vú nuôi già, biết mọi bí mật"
+   "desc": "Vú nuôi già, biết mọi bí mật",
+   "box": [
+    0.006,
+    0.4918,
+    0.507,
+    0.9935
+   ]
   },
   {
    "id": "c7",
@@ -161,7 +247,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 1,
    "row": 1,
-   "desc": "Thầy thuốc bắc, hay ghé bốc thuốc"
+   "desc": "Thầy thuốc bắc, hay ghé bốc thuốc",
+   "box": [
+    0.5075,
+    0.9933,
+    0.507,
+    0.9935
+   ]
   },
   {
    "id": "c8",
@@ -170,7 +262,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 0,
    "row": 0,
-   "desc": "Bà đồng, thường lên đồng ở đình"
+   "desc": "Bà đồng, thường lên đồng ở đình",
+   "box": [
+    0.0075,
+    0.4918,
+    0.007,
+    0.4911
+   ]
   },
   {
    "id": "c9",
@@ -179,7 +277,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 1,
    "row": 0,
-   "desc": "Kép cải lương, tình nhân bí ẩn"
+   "desc": "Kép cải lương, tình nhân bí ẩn",
+   "box": [
+    0.5075,
+    0.9918,
+    0.007,
+    0.4911
+   ]
   },
   {
    "id": "c10",
@@ -188,7 +292,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 0,
    "row": 1,
-   "desc": "Lý trưởng tham lam của làng"
+   "desc": "Lý trưởng tham lam của làng",
+   "box": [
+    0.0075,
+    0.4918,
+    0.5065,
+    0.9925
+   ]
   },
   {
    "id": "c11",
@@ -197,7 +307,13 @@ window.GAME_DATA = {
    "n": 2,
    "col": 1,
    "row": 1,
-   "desc": "Phu xe kéo của phủ, ít nói"
+   "desc": "Phu xe kéo của phủ, ít nói",
+   "box": [
+    0.5075,
+    0.9918,
+    0.5065,
+    0.9925
+   ]
   }
  ],
  "loc": [
@@ -207,7 +323,13 @@ window.GAME_DATA = {
    "sheet": "loc1",
    "n": 2,
    "col": 0,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.006,
+    0.4925,
+    0.006,
+    0.4918
+   ]
   },
   {
    "id": "l1",
@@ -215,7 +337,13 @@ window.GAME_DATA = {
    "sheet": "loc1",
    "n": 2,
    "col": 1,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.5065,
+    0.9935,
+    0.006,
+    0.4918
+   ]
   },
   {
    "id": "l2",
@@ -223,7 +351,13 @@ window.GAME_DATA = {
    "sheet": "loc1",
    "n": 2,
    "col": 0,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.006,
+    0.4925,
+    0.5075,
+    0.9933
+   ]
   },
   {
    "id": "l3",
@@ -231,7 +365,13 @@ window.GAME_DATA = {
    "sheet": "loc1",
    "n": 2,
    "col": 1,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.5065,
+    0.9935,
+    0.5075,
+    0.9933
+   ]
   },
   {
    "id": "l4",
@@ -239,7 +379,13 @@ window.GAME_DATA = {
    "sheet": "loc2",
    "n": 2,
    "col": 0,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.006,
+    0.4925,
+    0.006,
+    0.4911
+   ]
   },
   {
    "id": "l5",
@@ -247,7 +393,13 @@ window.GAME_DATA = {
    "sheet": "loc2",
    "n": 2,
    "col": 1,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.507,
+    0.9935,
+    0.006,
+    0.4911
+   ]
   },
   {
    "id": "l6",
@@ -255,7 +407,13 @@ window.GAME_DATA = {
    "sheet": "loc2",
    "n": 2,
    "col": 0,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.006,
+    0.4925,
+    0.5067,
+    0.9933
+   ]
   },
   {
    "id": "l7",
@@ -263,7 +421,13 @@ window.GAME_DATA = {
    "sheet": "loc2",
    "n": 2,
    "col": 1,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.507,
+    0.9935,
+    0.5067,
+    0.9933
+   ]
   },
   {
    "id": "l8",
@@ -271,7 +435,13 @@ window.GAME_DATA = {
    "sheet": "loc3",
    "n": 2,
    "col": 0,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.006,
+    0.4925,
+    0.006,
+    0.4911
+   ]
   },
   {
    "id": "l9",
@@ -279,7 +449,13 @@ window.GAME_DATA = {
    "sheet": "loc3",
    "n": 2,
    "col": 1,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.507,
+    0.9935,
+    0.006,
+    0.4911
+   ]
   },
   {
    "id": "l10",
@@ -287,7 +463,13 @@ window.GAME_DATA = {
    "sheet": "loc3",
    "n": 2,
    "col": 0,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.006,
+    0.4925,
+    0.5067,
+    0.9933
+   ]
   },
   {
    "id": "l11",
@@ -295,7 +477,13 @@ window.GAME_DATA = {
    "sheet": "loc3",
    "n": 2,
    "col": 1,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.507,
+    0.9935,
+    0.5067,
+    0.9933
+   ]
   }
  ],
  "weap": [
@@ -305,7 +493,13 @@ window.GAME_DATA = {
    "sheet": "weap1",
    "n": 2,
    "col": 0,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.007,
+    0.493,
+    0.007,
+    0.4925
+   ]
   },
   {
    "id": "w1",
@@ -313,7 +507,13 @@ window.GAME_DATA = {
    "sheet": "weap1",
    "n": 2,
    "col": 1,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.507,
+    0.993,
+    0.007,
+    0.4925
+   ]
   },
   {
    "id": "w2",
@@ -321,7 +521,13 @@ window.GAME_DATA = {
    "sheet": "weap1",
    "n": 2,
    "col": 0,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.007,
+    0.493,
+    0.5065,
+    0.993
+   ]
   },
   {
    "id": "w3",
@@ -329,7 +535,13 @@ window.GAME_DATA = {
    "sheet": "weap1",
    "n": 2,
    "col": 1,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.507,
+    0.993,
+    0.5065,
+    0.993
+   ]
   },
   {
    "id": "w4",
@@ -337,7 +549,13 @@ window.GAME_DATA = {
    "sheet": "weap2",
    "n": 2,
    "col": 0,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.007,
+    0.4925,
+    0.007,
+    0.4925
+   ]
   },
   {
    "id": "w5",
@@ -345,7 +563,13 @@ window.GAME_DATA = {
    "sheet": "weap2",
    "n": 2,
    "col": 1,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.507,
+    0.9925,
+    0.007,
+    0.4925
+   ]
   },
   {
    "id": "w6",
@@ -353,7 +577,13 @@ window.GAME_DATA = {
    "sheet": "weap2",
    "n": 2,
    "col": 0,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.007,
+    0.4925,
+    0.5065,
+    0.9925
+   ]
   },
   {
    "id": "w7",
@@ -361,7 +591,13 @@ window.GAME_DATA = {
    "sheet": "weap2",
    "n": 2,
    "col": 1,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.507,
+    0.9925,
+    0.5065,
+    0.9925
+   ]
   },
   {
    "id": "w8",
@@ -369,7 +605,13 @@ window.GAME_DATA = {
    "sheet": "weap3",
    "n": 2,
    "col": 0,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.0075,
+    0.492,
+    0.0075,
+    0.492
+   ]
   },
   {
    "id": "w9",
@@ -377,7 +619,13 @@ window.GAME_DATA = {
    "sheet": "weap3",
    "n": 2,
    "col": 1,
-   "row": 0
+   "row": 0,
+   "box": [
+    0.5075,
+    0.992,
+    0.0075,
+    0.492
+   ]
   },
   {
    "id": "w10",
@@ -385,7 +633,13 @@ window.GAME_DATA = {
    "sheet": "weap3",
    "n": 2,
    "col": 0,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.0075,
+    0.492,
+    0.5075,
+    0.992
+   ]
   },
   {
    "id": "w11",
@@ -393,7 +647,13 @@ window.GAME_DATA = {
    "sheet": "weap3",
    "n": 2,
    "col": 1,
-   "row": 1
+   "row": 1,
+   "box": [
+    0.5075,
+    0.992,
+    0.5075,
+    0.992
+   ]
   }
  ],
  "vision": [
@@ -403,7 +663,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0075,
+    0.3234,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v1",
@@ -411,7 +677,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.658,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v2",
@@ -419,7 +691,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6751,
+    0.9918,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v3",
@@ -427,7 +705,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0075,
+    0.3234,
+    0.34,
+    0.6586
+   ]
   },
   {
    "id": "v4",
@@ -435,7 +719,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.658,
+    0.34,
+    0.6586
+   ]
   },
   {
    "id": "v5",
@@ -443,7 +733,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6751,
+    0.9918,
+    0.34,
+    0.6586
+   ]
   },
   {
    "id": "v6",
@@ -451,7 +747,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0075,
+    0.3234,
+    0.674,
+    0.9925
+   ]
   },
   {
    "id": "v7",
@@ -459,7 +761,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.658,
+    0.674,
+    0.9925
+   ]
   },
   {
    "id": "v8",
@@ -467,7 +775,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6751,
+    0.9918,
+    0.674,
+    0.9925
+   ]
   },
   {
    "id": "v9",
@@ -475,7 +789,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0082,
+    0.3234,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v10",
@@ -483,7 +803,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.6572,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v11",
@@ -491,7 +817,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6759,
+    0.9911,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v12",
@@ -499,7 +831,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0082,
+    0.3234,
+    0.3405,
+    0.6576
+   ]
   },
   {
    "id": "v13",
@@ -507,7 +845,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.6572,
+    0.3405,
+    0.6576
+   ]
   },
   {
    "id": "v14",
@@ -515,7 +859,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6759,
+    0.9911,
+    0.3405,
+    0.6576
+   ]
   },
   {
    "id": "v15",
@@ -523,7 +873,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0082,
+    0.3234,
+    0.6735,
+    0.992
+   ]
   },
   {
    "id": "v16",
@@ -531,7 +887,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.6572,
+    0.6735,
+    0.992
+   ]
   },
   {
    "id": "v17",
@@ -539,7 +901,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6759,
+    0.9911,
+    0.6735,
+    0.992
+   ]
   },
   {
    "id": "v18",
@@ -547,7 +915,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0067,
+    0.3565,
+    0.008,
+    0.3241
+   ]
   },
   {
    "id": "v19",
@@ -555,7 +929,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3729,
+    0.6837,
+    0.008,
+    0.3241
+   ]
   },
   {
    "id": "v20",
@@ -563,7 +943,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.7001,
+    0.9933,
+    0.008,
+    0.3241
+   ]
   },
   {
    "id": "v21",
@@ -571,7 +957,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0067,
+    0.3565,
+    0.3395,
+    0.6293
+   ]
   },
   {
    "id": "v22",
@@ -579,7 +971,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3729,
+    0.6837,
+    0.3395,
+    0.6293
+   ]
   },
   {
    "id": "v23",
@@ -587,7 +985,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.7001,
+    0.9933,
+    0.3395,
+    0.6293
+   ]
   },
   {
    "id": "v24",
@@ -595,7 +999,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0067,
+    0.3565,
+    0.6447,
+    0.992
+   ]
   },
   {
    "id": "v25",
@@ -603,7 +1013,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3729,
+    0.6837,
+    0.6447,
+    0.992
+   ]
   },
   {
    "id": "v26",
@@ -611,7 +1027,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.7001,
+    0.9933,
+    0.6447,
+    0.992
+   ]
   },
   {
    "id": "v27",
@@ -619,7 +1041,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0075,
+    0.3227,
+    0.0065,
+    0.3246
+   ]
   },
   {
    "id": "v28",
@@ -627,7 +1055,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.6572,
+    0.0065,
+    0.3246
+   ]
   },
   {
    "id": "v29",
@@ -635,7 +1069,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6759,
+    0.9911,
+    0.0065,
+    0.3246
+   ]
   },
   {
    "id": "v30",
@@ -643,7 +1083,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0075,
+    0.3227,
+    0.34,
+    0.6576
+   ]
   },
   {
    "id": "v31",
@@ -651,7 +1097,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.6572,
+    0.34,
+    0.6576
+   ]
   },
   {
    "id": "v32",
@@ -659,7 +1111,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6759,
+    0.9911,
+    0.34,
+    0.6576
+   ]
   },
   {
    "id": "v33",
@@ -667,7 +1125,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0075,
+    0.3227,
+    0.6735,
+    0.9925
+   ]
   },
   {
    "id": "v34",
@@ -675,7 +1139,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3413,
+    0.6572,
+    0.6735,
+    0.9925
+   ]
   },
   {
    "id": "v35",
@@ -683,7 +1153,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6759,
+    0.9911,
+    0.6735,
+    0.9925
+   ]
   },
   {
    "id": "v36",
@@ -691,7 +1167,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.006,
+    0.3227,
+    0.0065,
+    0.3246
+   ]
   },
   {
    "id": "v37",
@@ -699,7 +1181,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.658,
+    0.0065,
+    0.3246
+   ]
   },
   {
    "id": "v38",
@@ -707,7 +1195,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6766,
+    0.9933,
+    0.0065,
+    0.3246
+   ]
   },
   {
    "id": "v39",
@@ -715,7 +1209,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.006,
+    0.3227,
+    0.34,
+    0.6581
+   ]
   },
   {
    "id": "v40",
@@ -723,7 +1223,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.658,
+    0.34,
+    0.6581
+   ]
   },
   {
    "id": "v41",
@@ -731,7 +1237,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6766,
+    0.9933,
+    0.34,
+    0.6581
+   ]
   },
   {
    "id": "v42",
@@ -739,7 +1251,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.006,
+    0.3227,
+    0.674,
+    0.992
+   ]
   },
   {
    "id": "v43",
@@ -747,7 +1265,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.658,
+    0.674,
+    0.992
+   ]
   },
   {
    "id": "v44",
@@ -755,7 +1279,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6766,
+    0.9933,
+    0.674,
+    0.992
+   ]
   },
   {
    "id": "v45",
@@ -763,7 +1293,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.006,
+    0.3249,
+    0.006,
+    0.3255
+   ]
   },
   {
    "id": "v46",
@@ -771,7 +1307,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.6587,
+    0.006,
+    0.3255
+   ]
   },
   {
    "id": "v47",
@@ -779,7 +1321,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6744,
+    0.9925,
+    0.006,
+    0.3255
+   ]
   },
   {
    "id": "v48",
@@ -787,7 +1335,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.006,
+    0.3249,
+    0.34,
+    0.6586
+   ]
   },
   {
    "id": "v49",
@@ -795,7 +1349,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.6587,
+    0.34,
+    0.6586
+   ]
   },
   {
    "id": "v50",
@@ -803,7 +1363,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6744,
+    0.9925,
+    0.34,
+    0.6586
+   ]
   },
   {
    "id": "v51",
@@ -811,7 +1377,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.006,
+    0.3249,
+    0.6735,
+    0.9935
+   ]
   },
   {
    "id": "v52",
@@ -819,7 +1391,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.6587,
+    0.6735,
+    0.9935
+   ]
   },
   {
    "id": "v53",
@@ -827,7 +1405,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6744,
+    0.9925,
+    0.6735,
+    0.9935
+   ]
   },
   {
    "id": "v54",
@@ -835,7 +1419,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0067,
+    0.3249,
+    0.0065,
+    0.3255
+   ]
   },
   {
    "id": "v55",
@@ -843,7 +1433,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.6587,
+    0.0065,
+    0.3255
+   ]
   },
   {
    "id": "v56",
@@ -851,7 +1447,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6744,
+    0.9918,
+    0.0065,
+    0.3255
+   ]
   },
   {
    "id": "v57",
@@ -859,7 +1461,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0067,
+    0.3249,
+    0.34,
+    0.659
+   ]
   },
   {
    "id": "v58",
@@ -867,7 +1475,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.6587,
+    0.34,
+    0.659
+   ]
   },
   {
    "id": "v59",
@@ -875,7 +1489,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6744,
+    0.9918,
+    0.34,
+    0.659
+   ]
   },
   {
    "id": "v60",
@@ -883,7 +1503,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.0067,
+    0.3249,
+    0.6735,
+    0.993
+   ]
   },
   {
    "id": "v61",
@@ -891,7 +1517,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.3406,
+    0.6587,
+    0.6735,
+    0.993
+   ]
   },
   {
    "id": "v62",
@@ -899,7 +1531,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "abstract"
+   "set": "abstract",
+   "box": [
+    0.6744,
+    0.9918,
+    0.6735,
+    0.993
+   ]
   },
   {
    "id": "v63",
@@ -907,7 +1545,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3249,
+    0.007,
+    0.3255
+   ]
   },
   {
    "id": "v64",
@@ -915,7 +1559,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3406,
+    0.658,
+    0.007,
+    0.3255
+   ]
   },
   {
    "id": "v65",
@@ -923,7 +1573,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6736,
+    0.9918,
+    0.007,
+    0.3255
+   ]
   },
   {
    "id": "v66",
@@ -931,7 +1587,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3249,
+    0.34,
+    0.6581
+   ]
   },
   {
    "id": "v67",
@@ -939,7 +1601,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3406,
+    0.658,
+    0.34,
+    0.6581
+   ]
   },
   {
    "id": "v68",
@@ -947,7 +1615,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6736,
+    0.9918,
+    0.34,
+    0.6581
+   ]
   },
   {
    "id": "v69",
@@ -955,7 +1629,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3249,
+    0.673,
+    0.993
+   ]
   },
   {
    "id": "v70",
@@ -963,7 +1643,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3406,
+    0.658,
+    0.673,
+    0.993
+   ]
   },
   {
    "id": "v71",
@@ -971,7 +1657,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6736,
+    0.9918,
+    0.673,
+    0.993
+   ]
   },
   {
    "id": "v72",
@@ -979,7 +1671,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3249,
+    0.007,
+    0.3255
+   ]
   },
   {
    "id": "v73",
@@ -987,7 +1685,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.658,
+    0.007,
+    0.3255
+   ]
   },
   {
    "id": "v74",
@@ -995,7 +1699,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9918,
+    0.007,
+    0.3255
+   ]
   },
   {
    "id": "v75",
@@ -1003,7 +1713,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3249,
+    0.3405,
+    0.6586
+   ]
   },
   {
    "id": "v76",
@@ -1011,7 +1727,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.658,
+    0.3405,
+    0.6586
+   ]
   },
   {
    "id": "v77",
@@ -1019,7 +1741,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9918,
+    0.3405,
+    0.6586
+   ]
   },
   {
    "id": "v78",
@@ -1027,7 +1755,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3249,
+    0.674,
+    0.9925
+   ]
   },
   {
    "id": "v79",
@@ -1035,7 +1769,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.658,
+    0.674,
+    0.9925
+   ]
   },
   {
    "id": "v80",
@@ -1043,7 +1783,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9918,
+    0.674,
+    0.9925
+   ]
   },
   {
    "id": "v81",
@@ -1051,7 +1797,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0089,
+    0.3249,
+    0.008,
+    0.3251
+   ]
   },
   {
    "id": "v82",
@@ -1059,7 +1811,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.6572,
+    0.008,
+    0.3251
+   ]
   },
   {
    "id": "v83",
@@ -1067,7 +1825,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9903,
+    0.008,
+    0.3251
+   ]
   },
   {
    "id": "v84",
@@ -1075,7 +1839,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0089,
+    0.3249,
+    0.3405,
+    0.6576
+   ]
   },
   {
    "id": "v85",
@@ -1083,7 +1853,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.6572,
+    0.3405,
+    0.6576
+   ]
   },
   {
    "id": "v86",
@@ -1091,7 +1867,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9903,
+    0.3405,
+    0.6576
+   ]
   },
   {
    "id": "v87",
@@ -1099,7 +1881,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0089,
+    0.3249,
+    0.674,
+    0.9916
+   ]
   },
   {
    "id": "v88",
@@ -1107,7 +1895,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.6572,
+    0.674,
+    0.9916
+   ]
   },
   {
    "id": "v89",
@@ -1115,7 +1909,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9903,
+    0.674,
+    0.9916
+   ]
   },
   {
    "id": "v90",
@@ -1123,7 +1923,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3227,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v91",
@@ -1131,7 +1937,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.342,
+    0.6572,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v92",
@@ -1139,7 +1951,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6759,
+    0.9918,
+    0.007,
+    0.3246
+   ]
   },
   {
    "id": "v93",
@@ -1147,7 +1965,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3227,
+    0.341,
+    0.6586
+   ]
   },
   {
    "id": "v94",
@@ -1155,7 +1979,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.342,
+    0.6572,
+    0.341,
+    0.6586
+   ]
   },
   {
    "id": "v95",
@@ -1163,7 +1993,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6759,
+    0.9918,
+    0.341,
+    0.6586
+   ]
   },
   {
    "id": "v96",
@@ -1171,7 +2007,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0075,
+    0.3227,
+    0.6749,
+    0.9925
+   ]
   },
   {
    "id": "v97",
@@ -1179,7 +2021,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.342,
+    0.6572,
+    0.6749,
+    0.9925
+   ]
   },
   {
    "id": "v98",
@@ -1187,7 +2035,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6759,
+    0.9918,
+    0.6749,
+    0.9925
+   ]
   },
   {
    "id": "v99",
@@ -1195,7 +2049,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0082,
+    0.3249,
+    0.0075,
+    0.3246
+   ]
   },
   {
    "id": "v100",
@@ -1203,7 +2063,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.658,
+    0.0075,
+    0.3246
+   ]
   },
   {
    "id": "v101",
@@ -1211,7 +2077,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 0,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9911,
+    0.0075,
+    0.3246
+   ]
   },
   {
    "id": "v102",
@@ -1219,7 +2091,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0082,
+    0.3249,
+    0.339,
+    0.6317
+   ]
   },
   {
    "id": "v103",
@@ -1227,7 +2105,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.658,
+    0.339,
+    0.6317
+   ]
   },
   {
    "id": "v104",
@@ -1235,7 +2119,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 1,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9911,
+    0.339,
+    0.6317
+   ]
   },
   {
    "id": "v105",
@@ -1243,7 +2133,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 0,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.0082,
+    0.3249,
+    0.6466,
+    0.9925
+   ]
   },
   {
    "id": "v106",
@@ -1251,7 +2147,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 1,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.3413,
+    0.658,
+    0.6466,
+    0.9925
+   ]
   },
   {
    "id": "v107",
@@ -1259,7 +2161,13 @@ window.GAME_DATA = {
    "n": 3,
    "col": 2,
    "row": 2,
-   "set": "clear"
+   "set": "clear",
+   "box": [
+    0.6744,
+    0.9911,
+    0.6466,
+    0.9925
+   ]
   }
  ]
 };

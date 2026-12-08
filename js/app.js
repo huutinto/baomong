@@ -19,11 +19,15 @@
       setTimeout(() => res(false), 2500);
     });
   }
+  const RATIO_NUM = { r23: 2 / 3, r32: 3 / 2, r11: 1 };
   function art(id, extra = '') {
     const c = CARD[id]; if (!c) return '';
-    const n = c.n, e = n === 3 ? 0.012 : 0.008, k = 1 - 2 * e;
-    const W = n / k * 100, L = -(c.col + e) / k * 100, T = -(c.row + e) / k * 100;
-    return `<div class="art ${RATIO[c.cat]} ${extra}"><img src="${SHEET[c.sheet]}" onerror="this.onerror=null;this.src='${D.sheets[c.sheet].remote}'" style="width:${W}%;left:${L}%;top:${T}%" alt="" draggable="false"></div>`;
+    const sh = D.sheets[c.sheet], W = sh.w || 2048, H = sh.h || 2048, R = RATIO_NUM[RATIO[c.cat]];
+    const [x0, x1, y0, y1] = c.box || [c.col / c.n, (c.col + 1) / c.n, c.row / c.n, (c.row + 1) / c.n];
+    const cw = (x1 - x0) * W, ch = (y1 - y0) * H;
+    const s = Math.max(1 / cw, (1 / R) / ch); // phủ kín khung, cắt phần thừa ở giữa
+    const left = -(x0 * W * s - (1 - cw * s) / 2), top = -(y0 * H * s - (1 / R - ch * s) / 2) * R;
+    return `<div class="art ${RATIO[c.cat]} ${extra}"><img src="${SHEET[c.sheet]}" onerror="this.onerror=null;this.src='${sh.remote}'" style="width:${(W * s * 100).toFixed(3)}%;left:${(left * 100).toFixed(3)}%;top:${(top * 100).toFixed(3)}%" alt="" draggable="false"></div>`;
   }
 
   // ---------- Trạng thái client ----------
