@@ -158,8 +158,8 @@
   function hostLoad(code) { try { const s = JSON.parse(localStorage.getItem('bm-host-' + code)); if (s && Date.now() - s.t < 6 * 3600e3) return s; } catch (e) { } return null; }
 
   function startHost(code, restore) {
-    host = { code, players: [], settings: { difficulty: 'normal', timerSec: 120, ghostId: pid, deck: 'clear', board: 'many' }, game: null, hostId: pid, chat: [] };
-    if (restore) { host.players = restore.players.map(p => ({ ...p, connId: null, online: p.id === pid })); host.settings = Object.assign({ deck: 'clear', board: 'many' }, restore.settings); host.game = restore.game; host.chat = restore.chat || []; }
+    host = { code, players: [], settings: { difficulty: 'normal', timerSec: 120, ghostId: pid, deck: 'clear', board: 'auto' }, game: null, hostId: pid, chat: [] };
+    if (restore) { host.players = restore.players.map(p => ({ ...p, connId: null, online: p.id === pid })); host.settings = Object.assign({ deck: 'clear', board: 'auto' }, restore.settings); host.game = restore.game; host.chat = restore.chat || []; }
     else host.players.push({ id: pid, name: app.name, connId: null, online: true });
     const me = host.players.find(p => p.id === pid); if (me) me.online = true;
     app.isHost = true; app.code = code; app.screen = 'room';
@@ -408,8 +408,8 @@
           <div class="seg">${Object.entries(E.DIFF).map(([k, d]) => `<button ${amHost ? '' : 'disabled'} data-diff="${k}" class="${S.difficulty === k ? 'on' : ''}">${d.label}</button>`).join('')}</div>
           <span class="muted" style="font-size:13px">${E.DIFF[S.difficulty].label}: mỗi loại bày thêm ${E.DIFF[S.difficulty].extra} lá gây nhiễu, Oan hồn có ${E.DIFF[S.difficulty].crows} con quạ</span></div>
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Số lá trên bàn</span>
-          <div class="seg">${Object.entries(E.BOARDS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-board="${k}" class="${(S.board || 'many') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-          <span class="muted" style="font-size:13px">Mỗi loại bày ${Math.min(20, L.players.length - 1 + E.DIFF[S.difficulty].extra + ({ few: 0, mid: 4, many: 8 }[S.board || 'many']))} / 20 lá</span></div>
+          <div class="seg">${['auto', '8', '12', '16', '20'].map(k => [k, E.BOARDS[k]]).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-board="${k}" class="${String(S.board || 'auto') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+          <span class="muted" style="font-size:13px">${(() => { const n = Math.max(1, L.players.length - 1), b = +S.board; const k = Math.min(20, b ? Math.max(b, n + 1) : n + E.DIFF[S.difficulty].extra); return `Mỗi loại bày ${k} / 20 lá` + (b ? '' : ` (${n} người đọc mộng + ${E.DIFF[S.difficulty].extra} lá nhiễu)`); })()}</span></div>
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Bộ lá mộng</span>
           <div class="seg">${Object.entries(E.DECKS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-deck="${k}" class="${(S.deck || 'clear') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
           <span class="muted" style="font-size:13px">${{ close: '60 lá, mỗi lá gợi ý thẳng 1 nhân vật, địa điểm hoặc hung khí', clear: '108 lá: trộn bộ Dễ (48 lá) với bộ Rất dễ (60 lá), nên chọn', mix: 'Trộn cả 3 bộ, 171 lá', abstract: '63 lá siêu thực, khó đoán nhất' }[S.deck || 'clear']}</span></div>

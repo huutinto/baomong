@@ -2,7 +2,7 @@
 (function (root) {
   const CATS = ['char', 'loc', 'weap'];
   const CAT_NAME = { char: 'Nhân vật', loc: 'Địa điểm', weap: 'Hung khí' };
-  const BOARDS = { few: 'Ít', mid: 'Vừa', many: 'Nhiều' };
+  const BOARDS = { auto: 'Theo độ khó', 8: '8 lá', 12: '12 lá', 16: '16 lá', 20: 'Tất cả 20' };
   const DECKS = { close: 'Rất dễ', clear: 'Dễ + Rất dễ', mix: 'Trộn tất cả', abstract: 'Trừu tượng' };
   const FINAL_SEC = 60;
   const DECK_SETS = { close: ['close'], clear: ['clear', 'close'], mix: ['clear', 'close', 'abstract'], abstract: ['abstract'] };
@@ -35,8 +35,9 @@
     const psychics = players.filter(p => p.id !== ghostId);
     const n = psychics.length;
     if (n < 1) throw new Error('Cần ít nhất 1 Người đọc mộng');
-    const more = { few: 0, mid: 4, many: 8 }[opts.board || 'many'] || 0;
-    const k = Math.min(n + DIFF[diff].extra + more, data.char.length, data.loc.length, data.weap.length);
+    const maxK = Math.min(data.char.length, data.loc.length, data.weap.length);
+    const fixed = +opts.board;
+    const k = Math.min(maxK, fixed ? Math.max(fixed, n + 1) : n + DIFF[diff].extra);
     const board = {}, assign = {};
     psychics.forEach(p => assign[p.id] = {});
     CATS.forEach(c => {
