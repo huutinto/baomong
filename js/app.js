@@ -37,15 +37,99 @@
   let host = null; // chỉ có ở máy chủ phòng
 
   function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
+  // ---------- Hiệu ứng ----------
+  const seenAnim = new Set();
+  function once(key, cls) { if (seenAnim.has(key)) return ''; seenAnim.add(key); return cls; }
+  function banner(title, sub) {
+    const b = document.createElement('div'); b.className = 'banner';
+    b.innerHTML = `<div class="banner-in"><div class="banner-t">${esc(title)}</div>${sub ? `<div class="banner-s">${esc(sub)}</div>` : ''}</div>`;
+    document.body.appendChild(b); setTimeout(() => b.remove(), 2600);
+  }
+  const FX = (function () {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cv = document.createElement('canvas'); cv.id = 'fx'; document.body.prepend(cv);
+    const ctx = cv.getContext('2d'); let W, H, dots = [];
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size(); addEventListener('resize', size);
+    const N = reduce ? 0 : (innerWidth < 700 ? 16 : 34);
+    for (let i = 0; i < N; i++) dots.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, vx: (Math.random() - .5) * .25, vy: -Math.random() * .3 - .05, p: Math.random() * 6.28, hue: Math.random() < .7 ? 45 : 170 });
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (const d of dots) {
+        d.x += d.vx + Math.sin(d.p) * .15; d.y += d.vy; d.p += .02;
+        if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
+        if (d.x < -10) d.x = W + 10; if (d.x > W + 10) d.x = -10;
+        const a = .35 + Math.sin(d.p * 2) * .3;
+        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 6);
+        g.addColorStop(0, `hsla(${d.hue},90%,70%,${a})`); g.addColorStop(1, `hsla(${d.hue},90%,60%,0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 6, 0, 6.29); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    if (N) requestAnimationFrame(tick);
+    function burst(win) {
+      if (reduce) return;
+      for (let i = 0; i < (win ? 70 : 40); i++) {
+        const e = document.createElement('div'); e.className = win ? 'petal' : 'ember';
+        e.style.left = Math.random() * 100 + 'vw'; e.style.animationDelay = Math.random() * 1.6 + 's';
+        e.style.animationDuration = 3 + Math.random() * 3 + 's'; e.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+        document.body.appendChild(e); setTimeout(() => e.remove(), 8000);
+      }
+      if (!win) { const v = document.createElement('div'); v.className = 'vignette'; document.body.appendChild(v); setTimeout(() => v.remove(), 4000); }
+    }
+    return { burst };
+  })();
+
+  // ---------- Chat ----------
+  function chatAllowed() {
+    const V = app.V;
+    if (!V || V.phase === 'end') return { ok: true };
+    if (V.me === V.ghost) return { ok: false, why: 'Oan hồn không được nói chuyện 🤐' };
+    if (V.phase === 'final') return { ok: false, why: 'Giấc mộng chung: không bàn bạc 🤫' };
+    return { ok: true };
+  }
+  function chatFeed() {
+    const L = app.lobby || {}, chat = (L.chat || []).map(m => ({ ...m, k: 'c' }));
+    const sys = app.V ? app.V.log.map(l => ({ t: l.t, text: l.text, k: 's' })) : [];
+    return chat.concat(sys).sort((a, b) => a.t - b.t).slice(-120);
+  }
+  function colorOf(pidX) { const V = app.V; const p = V && V.psy.find(x => x.id === pidX); if (p) return p.color; if (V && V.ghost === pidX) return '#ff8f7a'; return '#d9ad55'; }
+  function chatBox() {
+    const feed = chatFeed(), allow = chatAllowed();
+    const n = (app.lobby && app.lobby.chat || []).length;
+    if (app.ui.chatOpen || window.innerWidth > 980) app.ui.chatSeen = n;
+    const items = feed.map(m => m.k === 's'
+      ? `<div class="cm sys">${esc(m.text)}</div>`
+      : `<div class="cm ${m.pid === pid ? 'mine' : ''} ${once('cm' + m.t + m.pid, 'pop')}"><b style="color:${colorOf(m.pid)}">${esc(m.name)}</b><span>${esc(m.text)}</span></div>`).join('') || '<div class="cm sys">Chưa có tin nhắn. Chào mọi người đi!</div>';
+    return `<div class="chat-box">
+      <div class="chat-head"><span>💬 Trò chuyện</span><button class="iconbtn chat-close" id="chatClose">✕</button></div>
+      <div class="chat-list">${items}</div>
+      ${allow.ok ? `<div class="chat-quick">${['👍', '😂', '😱', '🤔', '👻', '🙏'].map(e => `<button data-emo="${e}">${e}</button>`).join('')}</div>
+      <form class="chat-form" id="chatForm"><input id="chatIn" maxlength="200" autocomplete="off" placeholder="Nhắn cho cả phòng..."><button class="btn small red" type="submit">Gửi</button></form>`
+      : `<div class="chat-lock">${allow.why}</div>`}
+    </div>`;
+  }
+  function chatFab() {
+    const n = (app.lobby && app.lobby.chat || []).length, unread = Math.max(0, n - (app.ui.chatSeen || 0));
+    return `<button class="chat-fab" id="chatFab">💬${unread ? `<span class="dotn">${unread > 9 ? '9+' : unread}</span>` : ''}</button>`;
+  }
+  function bindChat() {
+    const f = document.getElementById('chatForm');
+    if (f) f.onsubmit = (e) => { e.preventDefault(); const i = document.getElementById('chatIn'); const t = i.value.trim(); if (!t) return; i.value = ''; app.ui.chatJump = true; send({ type: 'chat', text: t }); };
+    document.querySelectorAll('[data-emo]').forEach(b => b.onclick = () => { app.ui.chatJump = true; send({ type: 'chat', text: b.dataset.emo }); });
+    const fab = document.getElementById('chatFab'); if (fab) fab.onclick = () => { app.ui.chatOpen = true; app.ui.chatJump = true; render(); setTimeout(() => { const i = document.getElementById('chatIn'); if (i) i.focus(); }, 50); };
+    const cc = document.getElementById('chatClose'); if (cc) cc.onclick = () => { app.ui.chatOpen = false; render(); };
+  }
+
   function genCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
 
   // ================= HOST =================
-  function hostSave() { try { localStorage.setItem('bm-host-' + host.code, JSON.stringify({ players: host.players.map(p => ({ id: p.id, name: p.name })), settings: host.settings, game: host.game, hostId: host.hostId, t: Date.now() })); localStorage.setItem('bm-last-host', host.code); } catch (e) { } }
+  function hostSave() { try { localStorage.setItem('bm-host-' + host.code, JSON.stringify({ players: host.players.map(p => ({ id: p.id, name: p.name })), settings: host.settings, game: host.game, hostId: host.hostId, chat: host.chat.slice(-60), t: Date.now() })); localStorage.setItem('bm-last-host', host.code); } catch (e) { } }
   function hostLoad(code) { try { const s = JSON.parse(localStorage.getItem('bm-host-' + code)); if (s && Date.now() - s.t < 6 * 3600e3) return s; } catch (e) { } return null; }
 
   function startHost(code, restore) {
-    host = { code, players: [], settings: { difficulty: 'normal', timerSec: 120, ghostId: pid }, game: null, hostId: pid };
-    if (restore) { host.players = restore.players.map(p => ({ ...p, connId: null, online: p.id === pid })); host.settings = restore.settings; host.game = restore.game; }
+    host = { code, players: [], settings: { difficulty: 'normal', timerSec: 120, ghostId: pid, deck: 'clear' }, game: null, hostId: pid, chat: [] };
+    if (restore) { host.players = restore.players.map(p => ({ ...p, connId: null, online: p.id === pid })); host.settings = Object.assign({ deck: 'clear' }, restore.settings); host.game = restore.game; host.chat = restore.chat || []; }
     else host.players.push({ id: pid, name: app.name, connId: null, online: true });
     const me = host.players.find(p => p.id === pid); if (me) me.online = true;
     app.isHost = true; app.code = code; app.screen = 'room';
@@ -68,7 +152,7 @@
   }
 
   function lobbyInfo() {
-    return { code: host.code, hostId: host.hostId, settings: host.settings, started: !!host.game, players: host.players.map(p => ({ id: p.id, name: p.name, online: p.online })) };
+    return { code: host.code, hostId: host.hostId, settings: host.settings, started: !!host.game, chat: host.chat.slice(-80), players: host.players.map(p => ({ id: p.id, name: p.name, online: p.online })) };
   }
   function hostSendTo(p) {
     const S = host.game;
@@ -98,16 +182,24 @@
 
   function hostAct(who, a, connId) {
     let err = null;
-    if (a.type === 'leave') {
+    if (a.type === 'chat') {
+      const text = String(a.text || '').trim().slice(0, 200);
+      const S = host.game, pl = host.players.find(p => p.id === who);
+      if (!text || !pl) err = null;
+      else if (S && S.phase !== 'end' && who === S.ghost) err = 'Oan hồn không được nói chuyện!';
+      else if (S && S.phase === 'final') err = 'Giấc mộng chung: không được bàn bạc!';
+      else { host.chat.push({ pid: who, name: pl.name, text, t: Date.now() }); if (host.chat.length > 200) host.chat.splice(0, host.chat.length - 200); }
+    } else if (a.type === 'leave') {
       if (!host.game) host.players = host.players.filter(p => p.id !== who);
     } else if (a.type === 'kick' && who === host.hostId && !host.game) {
       host.players = host.players.filter(p => p.id !== a.id || p.id === host.hostId);
-    } else if (['setGhost', 'setDiff', 'setTimer', 'start', 'toLobby', 'randomGhost'].includes(a.type)) {
+    } else if (['setGhost', 'setDiff', 'setTimer', 'setDeck', 'start', 'toLobby', 'randomGhost'].includes(a.type)) {
       if (who !== host.hostId) err = 'Chỉ chủ phòng mới chỉnh được';
       else if (a.type === 'setGhost') host.settings.ghostId = a.id;
       else if (a.type === 'randomGhost') host.settings.ghostId = host.players[Math.floor(Math.random() * host.players.length)].id;
       else if (a.type === 'setDiff') host.settings.difficulty = a.v;
       else if (a.type === 'setTimer') host.settings.timerSec = a.v;
+      else if (a.type === 'setDeck' && E.DECKS[a.v]) host.settings.deck = a.v;
       else if (a.type === 'toLobby') host.game = null;
       else if (a.type === 'start') {
         if (host.players.length < 2) err = 'Cần ít nhất 2 người (1 Oan hồn + 1 Người đọc mộng)';
@@ -151,8 +243,12 @@
     const V = app.V;
     if (V) {
       if (V.hand) app.ui.sel = app.ui.sel.filter(c => V.hand.includes(c));
+      if (!prev && V.phase === 'ghost' && V.hour === 1) banner('Đêm rằm', 'Oan hồn bắt đầu báo mộng');
+      if (prev && prev.hour !== V.hour && V.phase === 'ghost') banner('Nén nhang thứ ' + V.hour, V.hour === 7 ? 'Nén nhang cuối cùng!' : 'Oan hồn gửi giấc mộng');
       if (prev && prev.phase !== V.phase) {
         if (V.phase === 'psychic' && V.me !== V.ghost) toast('Đến lượt cắm nhang!');
+        if (V.phase === 'final') banner('Giấc mộng chung', 'Tìm ra hung thủ thật sự');
+        if (V.phase === 'end') { banner(V.win ? 'Siêu thoát' : 'Vất vưởng', V.win ? 'Hung thủ đã lộ diện' : 'Oan hồn chưa được giải'); FX.burst(V.win); }
         if (V.phase === 'ghost' && V.me === V.ghost) toast('Lượt ' + V.hour + ': gửi giấc mộng');
       }
     }
@@ -160,13 +256,29 @@
   }
 
   // ================= RENDER =================
+  // Giữ chữ đang gõ, vị trí cuộn khi vẽ lại
   function render() {
+    const act = document.activeElement, keep = { id: act && act.id, win: window.scrollY, sc: {} };
+    const ci = document.getElementById('chatIn'); if (ci) { keep.chat = ci.value; keep.ss = ci.selectionStart; keep.se = ci.selectionEnd; }
+    ['.side-scroll', '.hand', '.chat-list'].forEach(q => { const el = document.querySelector(q); if (el) keep.sc[q] = { top: el.scrollTop, left: el.scrollLeft, bottom: el.scrollHeight - el.scrollTop - el.clientHeight < 40 }; });
+    renderInner();
+    const ci2 = document.getElementById('chatIn');
+    if (ci2 && keep.chat != null) { ci2.value = keep.chat; }
+    if (keep.id) { const el = document.getElementById(keep.id); if (el && el.focus) { el.focus({ preventScroll: true }); if (el === ci2 && keep.ss != null) try { el.setSelectionRange(keep.ss, keep.se); } catch (e) { } } }
+    Object.entries(keep.sc).forEach(([q, v]) => { const el = document.querySelector(q); if (!el) return; el.scrollLeft = v.left; el.scrollTop = (q === '.chat-list' && (v.bottom || app.ui.chatJump)) ? el.scrollHeight : v.top; });
+    const cl = document.querySelector('.chat-list'); if (cl && (!keep.sc['.chat-list'] || app.ui.chatJump)) cl.scrollTop = cl.scrollHeight;
+    app.ui.chatJump = false;
+    if (Math.abs(window.scrollY - keep.win) > 2) window.scrollTo(0, keep.win);
+    document.body.classList.toggle('chat-open', !!app.ui.chatOpen);
+  }
+  function renderInner() {
     if (app.screen === 'home') return renderHome();
     if (!app.V || app.V.phase == null) return renderLobby();
     renderGame();
   }
 
   function renderHome() {
+    document.body.classList.remove('has-dock', 'ghost-dock');
     const params = new URLSearchParams(location.search);
     const roomParam = (params.get('room') || '').toUpperCase();
     const lastHost = localStorage.getItem('bm-last-host');
@@ -207,13 +319,14 @@
   }
 
   function renderLobby() {
+    document.body.classList.remove('has-dock', 'ghost-dock');
     const L = app.lobby;
     if (!L) { $app.innerHTML = `<div class="lobby"><h2>Báo Mộng</h2><p class="muted">${esc(app.status || 'Đang kết nối...')}</p><button class="btn small ghosty" id="back">Quay lại</button></div>`; document.getElementById('back').onclick = goHome; return; }
     const amHost = L.hostId === pid, S = L.settings;
     const link = location.origin + location.pathname + '?room=' + L.code + (Net.isLocal ? '&local=1' : '');
     $app.innerHTML = `
-    <div class="lobby">
-      <h2>Phòng chờ</h2>
+    <div class="lobby-wrap"><div class="lobby">
+      <h2 class="${once('lobbyh', 'rise')}">Phòng chờ</h2>
       <div class="code-box"><span class="muted">Mã phòng</span><span class="code">${esc(L.code)}</span>
         <button class="btn small" id="copy">Sao chép link mời</button></div>
       ${app.status ? `<p class="gold">${esc(app.status)}</p>` : ''}
@@ -237,6 +350,9 @@
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Độ khó</span>
           <div class="seg">${Object.entries(E.DIFF).map(([k, d]) => `<button ${amHost ? '' : 'disabled'} data-diff="${k}" class="${S.difficulty === k ? 'on' : ''}">${d.label}</button>`).join('')}</div>
           <span class="muted" style="font-size:13px">${E.DIFF[S.difficulty].label}: mỗi loại bày thêm ${E.DIFF[S.difficulty].extra} lá gây nhiễu, Oan hồn có ${E.DIFF[S.difficulty].crows} con quạ</span></div>
+        <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Bộ lá mộng</span>
+          <div class="seg">${Object.entries(E.DECKS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-deck="${k}" class="${(S.deck || 'clear') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+          <span class="muted" style="font-size:13px">${{ clear: '45 lá vật thể rõ ràng, dễ liên tưởng (nên chọn khi mới chơi)', mix: 'Trộn cả 2 bộ, 108 lá', abstract: '63 lá siêu thực, khó đoán hơn' }[S.deck || 'clear']}</span></div>
         <div class="row wrap"><span style="min-width:110px">Đồng hồ cát</span>
           <div class="seg">${[[60, '1 phút'], [120, '2 phút'], [180, '3 phút'], [0, 'Không giới hạn']].map(([v, l]) => `<button ${amHost ? '' : 'disabled'} data-timer="${v}" class="${S.timerSec === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       </div>
@@ -245,7 +361,9 @@
         <button class="btn ghosty" id="rulesBtn">Luật chơi</button>
         <button class="btn ghosty" id="leave">Rời phòng</button>
       </div>
-    </div>${rulesModal()}`;
+    </div><div class="lobby-chat">${chatBox()}</div></div>${chatFab()}${rulesModal()}`;
+    $app.querySelectorAll('[data-deck]').forEach(b => b.onclick = () => send({ type: 'setDeck', v: b.dataset.deck }));
+    bindChat();
     document.getElementById('copy').onclick = () => { if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ title: 'Báo Mộng', text: 'Vào phòng ' + L.code + ' chơi Báo Mộng nè', url: link }).catch(() => { }); return; } navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Đã sao chép link mời')).catch(() => prompt('Link mời:', link)); };
     $app.querySelectorAll('[data-ghost]').forEach(b => b.onclick = () => send({ type: 'setGhost', id: b.dataset.ghost }));
     $app.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => send({ type: 'kick', id: b.dataset.kick }));
@@ -297,11 +415,14 @@
     const shownGuessers = V.phase === 'reveal' ? (V.results ? V.results.list.filter(r => r.guess === id).map(r => V.psy.find(p => p.id === r.id)) : []) : guessers;
     let badges = shownGuessers.map(p => `<span class="badge" style="background:${p.color}" title="Nhang của ${esc(pname(p.id))}">${esc(initials(p.id))}</span>`).join('');
     if (V.assign) Object.entries(V.assign).forEach(([psyId, a]) => { if (a[cat] === id) { const p = V.psy.find(x => x.id === psyId); badges += `<span class="badge target" style="border-color:${p.color}" title="Đáp án của ${esc(pname(psyId))}">◎${esc(initials(psyId))}</span>`; } });
-    return `<div class="bcard ${pickable ? 'pickable' : ''} ${me && me.guess === id && V.phase === 'psychic' ? 'mine' : ''} ${owner ? 'taken' : ''}" ${pickable ? `data-guess="${id}"` : ''}>
+    const gk = V.log[0] ? V.log[0].t : 0;
+    const dealIdx = (V.board[cat].indexOf(id)) + E.CATS.indexOf(cat) * 4;
+    const deal = once('b' + gk + id, 'deal');
+    return `<div style="${deal ? `animation-delay:${dealIdx * 45}ms` : ''}" class="${deal} bcard ${pickable ? 'pickable' : ''} ${me && me.guess === id && V.phase === 'psychic' ? 'mine' : ''} ${owner ? 'taken' : ''}" ${pickable ? `data-guess="${id}"` : ''}>
       ${art(id)}
       <div class="badges">${badges}</div>
       <button class="zoom-btn" data-zoom="${id}" title="Phóng to">⤢</button>
-      ${owner ? `<div class="found-mark" style="border-color:${owner.color};color:${owner.color}">${esc(pname(owner.id))}</div>` : ''}
+      ${owner ? `<div class="found-mark ${once('fm' + id + owner.id, 'stamp')}" style="border-color:${owner.color};color:${owner.color}">${esc(pname(owner.id))}</div>` : ''}
       <div class="cname">${esc(CARD[id].name)}</div>
     </div>`;
   }
@@ -312,7 +433,7 @@
       if (p.found[i]) return `<div class="step done">${E.CAT_NAME[c]}<br><b>${esc(CARD[p.found[i]].name)}</b></div>`;
       return `<div class="step ${i === p.stage ? 'cur' : ''}">${E.CAT_NAME[c]}<br>${i === p.stage ? 'đang tìm' : '...'}</div>`;
     }).join('');
-    const vis = p.visions.map(v => `<div class="vthumb ${v.hour === V.hour ? 'new' : ''}" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted" style="font-size:12.5px">Chưa có giấc mộng</span>';
+    const vis = p.visions.map((v, i) => `<div class="vthumb ${v.hour === V.hour ? 'new' : ''} ${once('vt' + p.id + v.id + v.hour, 'flipin')}" style="animation-delay:${i * 60}ms" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted" style="font-size:12.5px">Chưa có giấc mộng</span>';
     let guess = '';
     if (V.phase === 'psychic' && p.stage < 3) guess = p.guess ? `🕯️ Nhang cắm vào: <b>${esc(CARD[p.guess].name)}</b> ${p.locked ? '· <span class="gold">đã chốt</span>' : ''}` : '<span class="muted">Chưa cắm nhang</span>';
     else if (V.phase === 'psychic' && p.stage >= 3) guess = p.locked ? '<span class="gold">đã chốt</span>' : '';
@@ -349,6 +470,8 @@
     const amGhost = V.me === V.ghost, me = V.psy.find(p => p.id === V.me);
     const focusCat = me && me.stage < 3 ? E.CATS[me.stage] : null;
     const myPanelFirst = V.psy.slice().sort((a, b) => (b.id === V.me) - (a.id === V.me));
+    document.body.classList.toggle('has-dock', amGhost || !!me);
+    document.body.classList.toggle('ghost-dock', amGhost);
     $app.innerHTML = `
     <div class="game">
       <div class="topbar">
@@ -356,7 +479,7 @@
         ${hoursBar(V)}
         <div class="phase-text">${phaseText(V)}</div>
         <div class="timer" id="timer"></div>
-        ${me && V.phase === 'psychic' ? `<button class="btn ${me.locked ? 'ghosty' : 'red'}" id="lock">${me.locked ? 'Bỏ chốt' : 'Chốt'}</button>` : ''}
+        ${me && V.phase === 'psychic' ? `<button class="btn ${me.locked ? 'ghosty' : 'red pulse'}" id="lock">${me.locked ? 'Bỏ chốt' : 'Chốt'}</button>` : ''}
         <span class="me-tag">${amGhost ? '👻 Oan hồn' : '🔮 Người đọc mộng'}</span>
         <button class="iconbtn" id="rulesBtn" title="Luật chơi">?</button>
       </div>
@@ -368,15 +491,19 @@
           </div>`).join('')}
       </div>
       <div class="side">
-        ${myPanelFirst.map(p => psyPanel(V, p)).join('')}
-        <div class="logbox">${V.log.slice().reverse().map(l => `<div>${esc(l.text)}</div>`).join('')}</div>
-        ${app.isHost ? '<button class="btn small ghosty" id="endGame">Kết thúc ván, về phòng chờ</button>' : ''}
+        <div class="side-scroll">
+          ${myPanelFirst.map(p => psyPanel(V, p)).join('')}
+          ${app.isHost ? '<button class="btn small ghosty" id="endGame">Kết thúc ván, về phòng chờ</button>' : ''}
+        </div>
+        ${chatBox()}
       </div>
     </div>
-    ${amGhost ? ghostDock(V) : ''}
+    ${amGhost ? ghostDock(V) : (me ? psyDock(V, me) : '')}
+    ${chatFab()}
     ${V.phase === 'reveal' ? revealModal(V) : ''}
     ${zoomModal()}${rulesModal()}`;
     bindGame(V);
+    bindChat();
     tickTimer();
   }
 
@@ -385,11 +512,27 @@
     return `<div class="dock"><div class="dock-inner">
       <div class="grow" style="min-width:0">
         <div class="dock-note">Tay bài của Oan hồn (${V.hand.length}) · chọn lá rồi bấm "Gửi" ở khung người nhận · bấm ⤢ để xem to · bộ bài còn ${V.deckCount}</div>
-        <div class="hand">${V.hand.map(id => `<div class="hcard ${app.ui.sel.includes(id) ? 'sel' : ''}" data-hand="${id}">${art(id)}<button class="zoom-btn" data-zoom="${id}">⤢</button></div>`).join('')}</div>
+        <div class="hand">${V.hand.map((id, i) => `<div class="hcard ${app.ui.sel.includes(id) ? 'sel' : ''} ${once('h' + id, 'deal')}" style="animation-delay:${i * 50}ms" data-hand="${id}">${art(id)}<button class="zoom-btn" data-zoom="${id}">⤢</button></div>`).join('')}</div>
       </div>
       <div class="dock-actions">
+        ${canAct ? `<div class="dock-note">Gửi ${app.ui.sel.length ? '<b class="gold">' + app.ui.sel.length + ' lá</b>' : ''} cho:</div>
+        <div class="quick-give">${V.psy.filter(p => p.stage < 3).map(p => p.given
+          ? `<span class="qg done" style="--c:${p.color}">✔ ${esc(pname(p.id))}</span>`
+          : `<button class="qg" style="--c:${p.color}" data-give="${p.id}" ${app.ui.sel.length ? '' : 'disabled'}>→ ${esc(pname(p.id))} <small>${E.CAT_NAME[E.CATS[p.stage]]}</small></button>`).join('')}</div>` : '<div class="dock-note">Chờ Người đọc mộng đoán...</div>'}
         <button class="btn small" id="crow" ${canAct && V.crows > 0 && app.ui.sel.length ? '' : 'disabled'}>🐦‍⬛ Quạ: đổi lá đã chọn (còn ${V.crows})</button>
         <button class="btn small ghosty" id="clearSel" ${app.ui.sel.length ? '' : 'disabled'}>Bỏ chọn</button>
+      </div>
+    </div></div>`;
+  }
+
+  // Thanh dưới cùng cho Người đọc mộng (xem giấc mộng của mình khi đang chọn lá trên bàn)
+  function psyDock(V, me) {
+    if (me.stage >= 3) return '';
+    const cat = E.CAT_NAME[E.CATS[me.stage]];
+    return `<div class="dock psy-dock"><div class="dock-inner">
+      <div class="grow" style="min-width:0">
+        <div class="dock-note">Giấc mộng của bạn · đang tìm <b class="gold">${cat}</b>${me.guess && V.phase === 'psychic' ? ` · nhang ở <b>${esc(CARD[me.guess].name)}</b>` : ''}</div>
+        <div class="hand">${me.visions.map(v => `<div class="hcard ${v.hour === V.hour ? 'newv' : ''}" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted">Chưa có giấc mộng, chờ Oan hồn...</span>'}</div>
       </div>
     </div></div>`;
   }
@@ -400,14 +543,14 @@
     const rows = R.list.map(r => {
       const p = V.psy.find(x => x.id === r.id);
       const bets = Object.entries(R.bets[r.id] || {}).map(([b, k]) => { const ok = (k === 'yes') === r.ok; return `<span class="chip" style="border:1px solid ${V.psy.find(x => x.id === b).color}">${esc(pname(b))} ${k === 'yes' ? '✓' : '✗'} ${ok ? '+1✨' : ''}</span>`; }).join(' ');
-      return `<div class="res-row"><div class="mini">${r.guess ? art(r.guess) : '<div class="cardback" style="font-size:20px">?</div>'}</div>
+      return `<div class="res-row ${once('rr' + R.hour + r.id, 'slidein')}" style="animation-delay:${R.list.indexOf(r) * 180 + 200}ms"><div class="mini">${r.guess ? art(r.guess) : '<div class="cardback" style="font-size:20px">?</div>'}</div>
         <div class="grow"><b style="color:${p.color}">${esc(pname(r.id))}</b> · ${E.CAT_NAME[r.cat]}: ${r.guess ? esc(CARD[r.guess].name) : '<i>không cắm nhang</i>'}<br>
-        ${r.ok ? '<span class="res-ok">ĐÚNG RỒI!</span>' : '<span class="res-no">Sai, giữ lại giấc mộng để đoán tiếp.</span>'}
+        ${r.ok ? '<span class="res-ok stampin">ĐÚNG RỒI!</span>' : '<span class="res-no shake">Sai, giữ lại giấc mộng để đoán tiếp.</span>'}
         <div style="margin-top:4px">${bets}</div></div></div>`;
     }).join('');
     const canNext = amGhost || app.isHost;
     const allDone = V.psy.every(p => p.stage >= 3);
-    return `<div class="overlay"><div class="modal">
+    return `<div class="overlay ${once('rov' + R.hour, 'fadein')}"><div class="modal ${once('rmd' + R.hour, 'zoomin')}">
       <h2>Lượt ${R.hour} · Lời phán</h2>${rows}
       <div style="text-align:center;margin-top:14px">${canNext ? `<button class="btn red" id="next">${allDone ? 'Đến giấc mộng chung' : (V.hour >= 7 ? 'Xem kết cục' : 'Sang lượt ' + (V.hour + 1))}</button>` : '<span class="muted">Chờ Oan hồn bấm tiếp tục...</span>'}</div>
     </div></div>`;
@@ -493,7 +636,7 @@
     let body = '';
     if (V.phase === 'end') {
       const truth = F ? F.culprit : null;
-      body = `<div class="end-banner ${V.win ? 'win' : 'lose'}"><h2>${V.win ? 'Oan hồn siêu thoát' : 'Oan hồn còn vất vưởng'}</h2><p>${esc(V.endReason || '')}</p></div>`;
+      body = `<div class="end-banner ${V.win ? 'win' : 'lose'} ${once('endb' + (V.log[0] ? V.log[0].t : ''), 'zoomin')}"><h2>${V.win ? 'Oan hồn siêu thoát' : 'Oan hồn còn vất vưởng'}</h2><p>${esc(V.endReason || '')}</p></div>`;
       if (F && F.cards) {
         body += `<div class="panel"><h3>Giấc mộng chung</h3><div class="shared">${F.cards.map(c => `<div class="slot">${art(c)}</div>`).join('')}</div></div>`;
         body += `<div class="groups">${F.groups.map(g => {
@@ -520,7 +663,7 @@
       const canVote = me && myTier === F.stage && !F.votes[me.id];
       const myVote = me && F.votes[me.id];
       const tierTxt = me ? `Linh cảm của bạn: <b>${me.level}</b>, bạn được xem <b>${myTier}</b> lá trước khi bỏ phiếu.` : 'Bạn là Oan hồn, chỉ quan sát.';
-      const shared = F.cards.map((c, i) => `<div class="slot ${i === F.stage - 1 ? 'active' : ''}">${c ? art(c) + '<button class="zoom-btn" data-zoom="' + c + '">⤢</button>' : '<div class="cardback">🏮</div>'}<div class="slot-lbl">Lá ${i + 1}</div></div>`).join('');
+      const shared = F.cards.map((c, i) => `<div class="slot ${i === F.stage - 1 ? 'active' : ''} ${c ? once('sh' + c, 'flipin') : ''}">${c ? art(c) + '<button class="zoom-btn" data-zoom="' + c + '">⤢</button>' : '<div class="cardback">🏮</div>'}<div class="slot-lbl">Lá ${i + 1}</div></div>`).join('');
       const voted = (F.voted || []).map(id => `<span class="chip" style="border:1px solid ${V.psy.find(p => p.id === id).color}">${esc(pname(id))} đã bầu</span>`).join(' ');
       body = `<div class="panel"><h3>Giấc mộng chung</h3><p>${tierTxt} <b>Không bàn bạc!</b></p>
         <div class="shared" style="position:relative">${shared}</div>
@@ -529,9 +672,11 @@
         <div class="groups">${F.groups.map(g => groupCard(V, g, { pick: canVote, sel: myVote === g.no || (amGhost && F.culprit === g.no) })).join('')}</div></div>`;
     }
     $app.innerHTML = `<div class="game"><div class="topbar"><div class="brand">Báo Mộng</div>${hoursBar(V)}<div class="phase-text">${V.phase === 'end' ? 'Kết cục' : '<b>Giấc mộng chung</b>: tìm ra hung thủ thật sự'}</div><span class="me-tag">${amGhost ? '👻 Oan hồn' : '🔮 Người đọc mộng'}</span><button class="iconbtn" id="rulesBtn">?</button></div>
-      <div class="final">${body}</div></div>
+      <div class="final-wrap"><div class="final">${body}</div><div class="side final-side">${chatBox()}</div></div></div>${chatFab()}
       ${amGhost && V.phase === 'final' && !F.cards ? finalDock(V) : ''}${zoomModal()}${rulesModal()}`;
-    bindGame(V);
+    document.body.classList.toggle('has-dock', amGhost && V.phase === 'final' && !F.cards);
+    document.body.classList.toggle('ghost-dock', amGhost && V.phase === 'final' && !F.cards);
+    bindGame(V); bindChat();
     $app.querySelectorAll('[data-group]').forEach(el => el.onclick = () => {
       const g = +el.dataset.group;
       if (!F.cards) send({ type: 'finalPick', group: g });
