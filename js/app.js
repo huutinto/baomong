@@ -23,7 +23,7 @@
     const c = CARD[id]; if (!c) return '';
     const n = c.n, e = n === 3 ? 0.012 : 0.008, k = 1 - 2 * e;
     const W = n / k * 100, L = -(c.col + e) / k * 100, T = -(c.row + e) / k * 100;
-    return `<div class="art ${RATIO[c.cat]} ${extra}"><img src="${SHEET[c.sheet]}" style="width:${W}%;left:${L}%;top:${T}%" alt="" draggable="false"></div>`;
+    return `<div class="art ${RATIO[c.cat]} ${extra}"><img src="${SHEET[c.sheet]}" onerror="this.onerror=null;this.src='${D.sheets[c.sheet].remote}'" style="width:${W}%;left:${L}%;top:${T}%" alt="" draggable="false"></div>`;
   }
 
   // ---------- Trạng thái client ----------
