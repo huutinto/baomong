@@ -47,7 +47,7 @@
   function banner(title, sub) {
     const b = document.createElement('div'); b.className = 'banner';
     b.innerHTML = `<div class="banner-in"><div class="banner-t">${esc(title)}</div>${sub ? `<div class="banner-s">${esc(sub)}</div>` : ''}</div>`;
-    document.body.appendChild(b); setTimeout(() => b.remove(), 2600);
+    document.body.appendChild(b); setTimeout(() => b.remove(), 2600); SFX.gong();
   }
   const FX = (function () {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,9 +265,29 @@
     if (app.isHost) hostAct(pid, a, null);
     else if (app.net) app.net.send({ t: 'act', pid, a });
   }
+  function soundEvents(prev, V) {
+    const meP = V.psy.find(p => p.id === V.me), meQ = prev.psy.find(p => p.id === V.me);
+    if (V.phase === 'reveal' && prev.phase !== 'reveal' && V.results) {
+      const mine = V.results.list.find(r => r.id === V.me);
+      const ok = mine ? mine.ok : V.results.list.some(r => r.ok);
+      setTimeout(() => ok ? SFX.correct() : SFX.wrong(), 450);
+    }
+    if (meP && meQ && meP.visions.length > meQ.visions.length) SFX.vision();
+    if (V.hand && prev.hand) { const added = V.hand.filter(c => !prev.hand.includes(c)).length; if (added) SFX.deal(added); }
+    if (prev.crows != null && V.crows < prev.crows) SFX.crow();
+    if (V.final && V.final.cards && prev.final && V.final.stage > (prev.final.stage || 0)) SFX.vision();
+    if (prev.phase === 'ghost' && V.phase === 'psychic') SFX.swish();
+  }
+  let lastChatN = -1;
+  function chatSound(L) {
+    const n = (L && L.chat || []).length;
+    if (lastChatN >= 0 && n > lastChatN) { const m = L.chat[n - 1]; if (m && m.pid !== pid) SFX.pop(); }
+    lastChatN = n;
+  }
   function receive(msg) {
     if (msg.seq) { if (app.lastSeq && msg.seq < app.lastSeq) return; app.lastSeq = msg.seq; }
     const prev = app.V;
+    chatSound(msg.lobby);
     app.lobby = msg.lobby; app.V = msg.view;
     app.localEnd = msg.remaining != null ? Date.now() + msg.remaining : null;
     const V = app.V;
@@ -275,10 +295,12 @@
       if (V.hand) app.ui.sel = app.ui.sel.filter(c => V.hand.includes(c));
       if (!prev && V.phase === 'ghost' && V.hour === 1) banner('Đêm rằm', 'Oan hồn bắt đầu báo mộng');
       if (prev && prev.hour !== V.hour && V.phase === 'ghost') banner('Nén nhang thứ ' + V.hour, V.hour === 7 ? 'Nén nhang cuối cùng!' : 'Oan hồn gửi giấc mộng');
+      if (prev) soundEvents(prev, V);
+      else if (V.phase === 'ghost') SFX.deal(12);
       if (prev && prev.phase !== V.phase) {
         if (V.phase === 'psychic' && V.me !== V.ghost) toast('Đến lượt cắm nhang!');
         if (V.phase === 'final') banner('Giấc mộng chung', 'Tìm ra hung thủ thật sự');
-        if (V.phase === 'end') { banner(V.win ? 'Siêu thoát' : 'Vất vưởng', V.win ? 'Hung thủ đã lộ diện' : 'Oan hồn chưa được giải'); FX.burst(V.win); }
+        if (V.phase === 'end') { banner(V.win ? 'Siêu thoát' : 'Vất vưởng', V.win ? 'Hung thủ đã lộ diện' : 'Oan hồn chưa được giải'); FX.burst(V.win); V.win ? SFX.win() : SFX.lose(); }
         if (V.phase === 'ghost' && V.me === V.ghost) toast('Lượt ' + V.hour + ': gửi giấc mộng');
       }
     }
@@ -300,6 +322,8 @@
     app.ui.chatJump = false;
     if (Math.abs(window.scrollY - keep.win) > 2) window.scrollTo(0, keep.win);
     document.body.classList.toggle('chat-open', !!app.ui.chatOpen);
+    const sc = document.querySelector('.sound-ctl'), tb = document.querySelector('.topbar');
+    if (sc) { if (tb) { tb.insertBefore(sc, tb.querySelector('#rulesBtn')); sc.classList.add('in-bar'); } else if (sc.parentNode !== document.body) { document.body.appendChild(sc); sc.classList.remove('in-bar'); } }
   }
   function renderInner() {
     if (app.screen === 'home') return renderHome();
@@ -631,7 +655,7 @@
     });
     $app.querySelectorAll('[data-give]').forEach(el => el.onclick = () => { send({ type: 'give', to: el.dataset.give, cards: app.ui.sel }); app.ui.sel = []; });
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
-    on('crow', () => { send({ type: 'crow', cards: app.ui.sel }); app.ui.sel = []; });
+    on('crow', () => { SFX.crow(); send({ type: 'crow', cards: app.ui.sel }); app.ui.sel = []; });
     on('clearSel', () => { app.ui.sel = []; render(); });
     on('lock', () => send({ type: 'lock' }));
     on('next', () => send({ type: 'next' }));
@@ -646,6 +670,7 @@
     const s = Math.max(0, Math.ceil((app.localEnd - Date.now()) / 1000));
     el.textContent = `⏳ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     el.classList.toggle('low', s <= 15);
+    if (s <= 10 && s > 0 && s !== tickTimer.last) { tickTimer.last = s; SFX.heartbeat(); }
   }
   setInterval(tickTimer, 250);
 
@@ -729,6 +754,15 @@
       </div>
     </div></div>`;
   }
+
+  // ---------- Nút âm thanh ----------
+  (function () {
+    const box = document.createElement('div'); box.className = 'sound-ctl';
+    const draw = () => { box.innerHTML = `<button data-snd="music" class="${SFX.state.music ? 'on' : ''}" title="Nhạc nền">${SFX.state.music ? '🎵' : '🔇'}<span>Nhạc</span></button><button data-snd="sfx" class="${SFX.state.sfx ? 'on' : ''}" title="Hiệu ứng">${SFX.state.sfx ? '🔊' : '🔈'}<span>Hiệu ứng</span></button>`; };
+    draw(); document.body.appendChild(box);
+    box.addEventListener('click', e => { const b = e.target.closest('[data-snd]'); if (!b) return; SFX.unlock(); const k = b.dataset.snd; SFX.set(k, !SFX.state[k]); draw(); });
+    document.addEventListener('pointerdown', e => { if (e.target.closest('.btn, .qg, .tilt, .bet-btn, .seg button, .iconbtn, [data-group]')) setTimeout(SFX.tick, 0); }, true);
+  })();
 
   // ---------- Khởi động ----------
   probeLocal().then(() => render());

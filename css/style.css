@@ -408,3 +408,13 @@ body.ghost-dock .game { padding-bottom: 190px; }
 .incense.now::after { content: ''; position: absolute; left: 50%; top: -5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px #ff9d3c; animation: flicker 1s infinite; }
 .slot .cardback { animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: perspective(600px) rotateY(10deg) scale(1.03); box-shadow: 0 0 30px rgba(217,173,85,.35); } }
+
+/* Nút âm thanh */
+.sound-ctl { position: fixed; left: 12px; bottom: 12px; z-index: 85; display: flex; gap: 6px; }
+.sound-ctl button { display: flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: rgba(20,14,22,.85); color: var(--muted); border-radius: 999px; padding: 6px 11px; font-size: 13px; backdrop-filter: blur(6px); transition: transform .15s, border-color .2s; }
+.sound-ctl button.on { color: var(--gold2); border-color: var(--gold); box-shadow: 0 0 12px rgba(217,173,85,.25); }
+.sound-ctl button:hover { transform: translateY(-2px); }
+.sound-ctl.in-bar { position: static; }
+.sound-ctl.in-bar span { display: none; }
+.sound-ctl.in-bar button { padding: 5px 9px; }
+@media (max-width: 980px) { .sound-ctl span { display: none; } }
