@@ -1,108 +1,115 @@
-// Lớp mạng: PeerJS (online, mỗi người một máy) hoặc BroadcastChannel (?local=1, thử nhiều tab trên cùng máy)
+// Lớp mạng.
+// Online: chuyển tin qua máy chủ MQTT công cộng (WebSocket), chạy được trên mọi mạng (Wi-Fi, 4G, công ty),
+// không cần kết nối trực tiếp giữa các máy. Kết nối song song 2 máy chủ để dự phòng, tin trùng sẽ được lọc.
+// Thử trên 1 máy: thêm ?local=1 vào link, mở nhiều tab.
 (function () {
-  const PREFIX = 'baomong-v1-';
+  const PREFIX = 'baomong-v2/';
+  const BROKERS = [
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt',
+  ];
   const isLocal = new URLSearchParams(location.search).has('local');
+  const rid = () => Math.random().toString(36).slice(2, 10);
 
-  function makeId() { return Math.random().toString(36).slice(2, 10); }
-
-  // ---------- Chế độ local (BroadcastChannel) ----------
-  function localHost(code, handlers) {
-    const ch = new BroadcastChannel(PREFIX + code);
-    const conns = new Set();
-    ch.onmessage = (e) => {
-      const d = e.data;
-      if (d.to !== 'host') return;
-      if (d.kind === 'open') { conns.add(d.from); ch.postMessage({ to: d.from, kind: 'opened' }); handlers.onOpen && handlers.onOpen(d.from); }
-      else if (d.kind === 'msg') handlers.onMessage(d.from, d.msg);
-      else if (d.kind === 'close') { conns.delete(d.from); handlers.onClose && handlers.onClose(d.from); }
-    };
-    setTimeout(() => handlers.onReady && handlers.onReady(), 0);
+  // ---------- Bus: gửi/nhận theo "kênh" ----------
+  function localBus(onMsg, onStatus) {
+    const ch = new BroadcastChannel('baomong-local');
+    ch.onmessage = (e) => onMsg(e.data.topic, e.data.payload);
+    setTimeout(() => onStatus('ok', 1), 0);
     return {
-      send(connId, msg) { ch.postMessage({ to: connId, kind: 'msg', msg }); },
-      destroy() { ch.close(); }
-    };
-  }
-  function localClient(code, handlers) {
-    const ch = new BroadcastChannel(PREFIX + code);
-    const me = makeId();
-    let opened = false;
-    ch.onmessage = (e) => {
-      const d = e.data;
-      if (d.to !== me) return;
-      if (d.kind === 'opened') { if (!opened) { opened = true; handlers.onOpen(); } }
-      else if (d.kind === 'msg') handlers.onMessage(d.msg);
-    };
-    const tryOpen = () => { if (!opened) { ch.postMessage({ to: 'host', from: me, kind: 'open' }); setTimeout(tryOpen, 800); } };
-    tryOpen();
-    setTimeout(() => { if (!opened) handlers.onError && handlers.onError('Không tìm thấy phòng ' + code); }, 6000);
-    window.addEventListener('beforeunload', () => ch.postMessage({ to: 'host', from: me, kind: 'close' }));
-    return {
-      send(msg) { ch.postMessage({ to: 'host', from: me, kind: 'msg', msg }); },
-      destroy() { ch.close(); }
+      sub() { }, pub(topic, payload) { ch.postMessage({ topic, payload }); },
+      close() { ch.close(); },
     };
   }
 
-  // ---------- Chế độ PeerJS ----------
-  function peerHost(code, handlers) {
-    let peer, destroyed = false, attempts = 0;
-    const conns = new Map();
-    function start() {
-      peer = new Peer(PREFIX + code, { debug: 1 });
-      peer.on('open', () => { attempts = 0; handlers.onReady && handlers.onReady(); });
-      peer.on('connection', (conn) => {
-        const id = conn.connectionId || makeId();
-        conn.on('open', () => { conns.set(id, conn); handlers.onOpen && handlers.onOpen(id); });
-        conn.on('data', (msg) => handlers.onMessage(id, msg));
-        conn.on('close', () => { conns.delete(id); handlers.onClose && handlers.onClose(id); });
-        conn.on('error', () => { conns.delete(id); handlers.onClose && handlers.onClose(id); });
-      });
-      peer.on('disconnected', () => { if (!destroyed) setTimeout(() => { try { peer.reconnect(); } catch (e) {} }, 1500); });
-      peer.on('error', (err) => {
-        if (err.type === 'unavailable-id' && attempts < 8) {
-          // Mã phòng còn bị giữ (vd vừa tải lại trang). Thử lại sau vài giây.
-          attempts++; peer.destroy(); setTimeout(start, 2500);
-          handlers.onStatus && handlers.onStatus('Đang giữ lại mã phòng... (' + attempts + ')');
-        } else if (err.type === 'unavailable-id') {
-          handlers.onError && handlers.onError('Mã phòng đang được dùng. Hãy tạo phòng mới.');
-        } else if (err.type === 'peer-unavailable') {
-          /* bỏ qua */
-        } else {
-          handlers.onStatus && handlers.onStatus('Lỗi mạng: ' + err.type);
-        }
-      });
-    }
-    start();
-    return {
-      send(connId, msg) { const c = conns.get(connId); if (c && c.open) c.send(msg); },
-      destroy() { destroyed = true; peer && peer.destroy(); }
-    };
-  }
-  function peerClient(code, handlers) {
-    let peer, conn, opened = false, destroyed = false;
-    function connect() {
-      conn = peer.connect(PREFIX + code, { reliable: true });
-      conn.on('open', () => { opened = true; handlers.onOpen(); });
-      conn.on('data', (msg) => handlers.onMessage(msg));
-      conn.on('close', () => { if (!destroyed) { handlers.onStatus && handlers.onStatus('Mất kết nối, đang nối lại...'); setTimeout(connect, 2000); } });
-    }
-    peer = new Peer({ debug: 1 });
-    peer.on('open', connect);
-    peer.on('disconnected', () => { if (!destroyed) setTimeout(() => { try { peer.reconnect(); } catch (e) {} }, 1500); });
-    peer.on('error', (err) => {
-      if (err.type === 'peer-unavailable') {
-        if (!opened) handlers.onError && handlers.onError('Không tìm thấy phòng ' + code + '. Kiểm tra lại mã.');
-        else setTimeout(connect, 3000);
-      } else handlers.onStatus && handlers.onStatus('Lỗi mạng: ' + err.type);
+  function mqttBus(onMsg, onStatus) {
+    const subs = new Set();
+    const clients = [];
+    if (typeof mqtt === 'undefined') { setTimeout(() => onStatus('nolib', 0), 0); return { sub() { }, pub() { }, close() { } }; }
+    const count = () => clients.filter(c => c.connected).length;
+    BROKERS.forEach(url => {
+      let c;
+      try {
+        c = mqtt.connect(url, { clientId: 'bm_' + rid(), clean: true, keepalive: 30, reconnectPeriod: 2500, connectTimeout: 8000 });
+      } catch (e) { return; }
+      clients.push(c);
+      c.on('connect', () => { subs.forEach(t => c.subscribe(t, { qos: 0 })); onStatus('ok', count()); });
+      c.on('close', () => onStatus(count() ? 'ok' : 'down', count()));
+      c.on('error', () => { });
+      c.on('message', (topic, buf) => { try { onMsg(topic, JSON.parse(buf.toString())); } catch (e) { } });
     });
     return {
-      send(msg) { if (conn && conn.open) conn.send(msg); },
-      destroy() { destroyed = true; peer && peer.destroy(); }
+      sub(t) { subs.add(t); clients.forEach(c => c.connected && c.subscribe(t, { qos: 0 })); },
+      pub(t, payload) { const s = JSON.stringify(payload); clients.forEach(c => c.connected && c.publish(t, s, { qos: 0 })); },
+      close() { clients.forEach(c => { try { c.end(true); } catch (e) { } }); },
     };
   }
 
-  window.Net = {
-    isLocal,
-    host: (code, h) => (isLocal || typeof Peer === 'undefined' ? localHost : peerHost)(code, h),
-    join: (code, h) => (isLocal || typeof Peer === 'undefined' ? localClient : peerClient)(code, h),
-  };
+  function makeBus(onMsg, onStatus) {
+    const seen = new Set(), order = [];
+    const handler = (topic, p) => {
+      if (!p || !p.mid || seen.has(p.mid)) return; // lọc tin trùng
+      seen.add(p.mid); order.push(p.mid); if (order.length > 800) seen.delete(order.shift());
+      onMsg(topic, p);
+    };
+    return (isLocal ? localBus : mqttBus)(handler, onStatus);
+  }
+
+  // ---------- Chủ phòng ----------
+  function host(code, h) {
+    const base = PREFIX + code;
+    const conns = new Set();
+    let ready = false;
+    const bus = makeBus((topic, p) => {
+      if (topic !== base + '/host' && !(isLocal && p.to === 'host' && p.room === code)) return;
+      if (p.kind === 'open') { conns.add(p.from); send(p.from, null, 'opened'); h.onOpen && h.onOpen(p.from); }
+      else if (p.kind === 'msg') { conns.add(p.from); h.onMessage(p.from, p.msg); }
+      else if (p.kind === 'close') { conns.delete(p.from); h.onClose && h.onClose(p.from); }
+    }, (st, n) => {
+      if (st === 'ok' && !ready) { ready = true; h.onReady && h.onReady(); bus.pub(base + '/all', { mid: rid(), room: code, to: 'all', kind: 'hostup' }); }
+      else if (st === 'nolib') h.onError && h.onError('Không tải được thư viện kết nối. Kiểm tra mạng rồi tải lại trang.');
+      else if (st === 'down') h.onStatus && h.onStatus('Mất kết nối mạng, đang thử lại...');
+      else if (st === 'ok') h.onStatus && h.onStatus('');
+    });
+    bus.sub(base + '/host');
+    function send(connId, msg, kind) {
+      bus.pub(base + '/c/' + connId, { mid: rid(), room: code, to: connId, kind: kind || 'msg', msg });
+    }
+    return { send: (connId, msg) => send(connId, msg), destroy: () => bus.close() };
+  }
+
+  // ---------- Người vào phòng ----------
+  function join(code, h) {
+    const base = PREFIX + code;
+    const me = rid();
+    let opened = false, gotAny = false, timer = null;
+    const bus = makeBus((topic, p) => {
+      if (isLocal && p.room !== code) return;
+      if (p.to === me && p.kind === 'opened') { gotAny = true; if (!opened) { opened = true; h.onOpen(); } }
+      else if (p.to === me && p.kind === 'msg') { gotAny = true; h.onMessage(p.msg); }
+      else if (p.to === 'all' && p.kind === 'hostup' && opened) { opened = false; knock(); } // chủ phòng vừa mở lại
+    }, (st) => {
+      if (st === 'ok') knock();
+      else if (st === 'nolib') h.onError && h.onError('Không tải được thư viện kết nối. Kiểm tra mạng rồi tải lại trang.');
+      else if (st === 'down') h.onStatus && h.onStatus('Mất kết nối mạng, đang thử lại...');
+    });
+    bus.sub(base + '/c/' + me);
+    bus.sub(base + '/all');
+    let tries = 0;
+    function knock() {
+      clearTimeout(timer);
+      if (opened) return;
+      bus.pub(base + '/host', { mid: rid(), room: code, to: 'host', from: me, kind: 'open' });
+      tries++;
+      if (tries === 12 && !gotAny) h.onStatus && h.onStatus('Chưa thấy phòng ' + code + '. Kiểm tra mã phòng, hoặc chủ phòng còn mở game không.');
+      timer = setTimeout(knock, 1500);
+    }
+    window.addEventListener('beforeunload', () => bus.pub(base + '/host', { mid: rid(), room: code, to: 'host', from: me, kind: 'close' }));
+    return {
+      send(msg) { bus.pub(base + '/host', { mid: rid(), room: code, to: 'host', from: me, kind: 'msg', msg }); },
+      destroy() { clearTimeout(timer); bus.close(); },
+    };
+  }
+
+  window.Net = { isLocal, host, join };
 })();
