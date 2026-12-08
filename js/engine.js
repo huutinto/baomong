@@ -2,7 +2,8 @@
 (function (root) {
   const CATS = ['char', 'loc', 'weap'];
   const CAT_NAME = { char: 'Nhân vật', loc: 'Địa điểm', weap: 'Hung khí' };
-  const DECKS = { close: 'Rất dễ', clear: 'Dễ hiểu', mix: 'Trộn tất cả', abstract: 'Trừu tượng' };
+  const DECKS = { close: 'Rất dễ', clear: 'Dễ + Rất dễ', mix: 'Trộn tất cả', abstract: 'Trừu tượng' };
+  const FINAL_SEC = 60;
   const DECK_SETS = { close: ['close'], clear: ['clear', 'close'], mix: ['clear', 'close', 'abstract'], abstract: ['abstract'] };
   const DIFF = {
     easy: { label: 'Dễ', extra: 1, crows: 3 },
@@ -51,6 +52,8 @@
       bets: {}, board, assign,
       deck: shuffle(data.vision.filter(v => (DECK_SETS[opts.deck] || DECK_SETS.clear).includes(v.set || 'abstract')).map(v => v.id)), discard: [], hand: [],
       crows: DIFF[diff].crows, results: null, final: null, log: [],
+      hints: data.vision.filter(v => v.hint).reduce((m, v) => { (m[v.hint] = m[v.hint] || []).push(v.id); return m; }, {}),
+      pool: data.vision.filter(v => (v.set || 'abstract') !== 'abstract').map(v => v.id),
     };
     draw(S);
     log(S, 'Đêm rằm tháng Bảy. Oan hồn bắt đầu báo mộng...');
@@ -134,21 +137,32 @@
     S.phase = 'final';
     draw(S);
     const groups = shuffle(S.psy.map(p => p.id)).map((id, i) => ({ no: i + 1, owner: id, char: S.assign[id].char, loc: S.assign[id].loc, weap: S.assign[id].weap }));
-    S.final = { groups, culprit: null, picks: { char: null, loc: null, weap: null }, cards: null, stage: 0, tiers: tiers(S), votes: {} };
-    log(S, 'Mọi giấc mộng đã sáng tỏ. Oan hồn sẽ chỉ ra hung thủ thật sự.');
+    const culprit = groups[Math.floor(Math.random() * groups.length)];
+    const used = new Set(), picks = {};
+    CATS.forEach(c => {
+      const target = culprit[c];
+      let opts = (S.hints[target] || []).filter(id => !used.has(id));
+      if (!opts.length) opts = (S.pool.length ? S.pool : S.deck.concat(S.discard, S.hand)).filter(id => !used.has(id));
+      picks[c] = opts[Math.floor(Math.random() * opts.length)]; used.add(picks[c]);
+    });
+    S.hand = S.hand.filter(id => !used.has(id)); S.deck = S.deck.filter(id => !used.has(id)); S.discard = S.discard.filter(id => !used.has(id));
+    S.final = { groups, culprit: culprit.no, picks, cards: shuffle(CATS.map(c => picks[c])), stage: 1, tiers: tiers(S), votes: {}, stageEnd: null };
+    log(S, 'Mọi giấc mộng đã sáng tỏ. Số phận đã chọn ra hung thủ, giấc mộng chung bắt đầu. Không được bàn bạc!');
+    advanceFinal(S);
   }
 
   function advanceFinal(S) {
     const F = S.final;
     while (F.stage <= 3) {
-      const need = S.psy.filter(p => F.tiers[p.id] === F.stage && !F.votes[p.id]);
-      if (F.stage >= 1 && need.length) return;
+      const need = S.psy.filter(p => F.tiers[p.id] === F.stage && !(p.id in F.votes));
+      if (F.stage >= 1 && need.length) { if (!F.stageEnd || F.stageFor !== F.stage) { F.stageEnd = Date.now() + FINAL_SEC * 1000; F.stageFor = F.stage; } return; }
       if (F.stage === 3) break;
       F.stage++;
     }
     // Kiểm phiếu
     const count = {};
-    Object.values(F.votes).forEach(g => count[g] = (count[g] || 0) + 1);
+    Object.values(F.votes).forEach(g => { if (g) count[g] = (count[g] || 0) + 1; });
+    F.stageEnd = null;
     const max = Math.max(0, ...Object.values(count));
     let top = Object.keys(count).filter(g => count[g] === max).map(Number);
     if (top.length > 1) {
@@ -157,7 +171,7 @@
       S.psy.forEach(p => { if (top.includes(F.votes[p.id]) && (!best || p.level > best.level)) best = p; });
       top = [F.votes[best.id]];
     }
-    F.chosen = top[0];
+    F.chosen = top[0] || null;
     S.win = F.chosen === F.culprit;
     S.phase = 'end';
     S.endReason = S.win ? 'Hung thủ đã bị vạch mặt. Oan hồn được siêu thoát!' : 'Đoán nhầm người. Oan hồn vẫn còn vất vưởng trong phủ...';
@@ -254,11 +268,17 @@
         log(S, 'Giấc mộng chung bắt đầu hiện ra. Không được bàn bạc!');
         advanceFinal(S); return null;
       }
+      case 'finalTimeout': {
+        const F = S.final;
+        if (S.phase !== 'final' || !F || !F.stageEnd || Date.now() < F.stageEnd - 300) return null;
+        S.psy.forEach(p => { if (F.tiers[p.id] === F.stage && !(p.id in F.votes)) { F.votes[p.id] = 0; log(S, `${name(S, p.id)} hết giờ, không bỏ phiếu.`); } });
+        advanceFinal(S); return null;
+      }
       case 'vote': {
         if (S.phase !== 'final' || !S.final.cards || !me) return 'Chưa đến lúc bầu';
         const F = S.final;
         if (F.tiers[pid] !== F.stage) return 'Chưa đến lượt bạn bầu';
-        if (F.votes[pid]) return 'Bạn đã bầu';
+        if (pid in F.votes) return 'Bạn đã bầu';
         if (!F.groups.some(g => g.no === a.group)) return 'Nhóm không hợp lệ';
         F.votes[pid] = a.group;
         log(S, `${name(S, pid)} đã bỏ phiếu.`);
@@ -271,7 +291,8 @@
   // Ẩn thông tin bí mật theo từng người xem
   function viewFor(S, pid) {
     const V = JSON.parse(JSON.stringify(S));
-    V.deckCount = S.deck.length; delete V.deck; delete V.discard;
+    V.deckCount = S.deck.length; delete V.deck; delete V.discard; delete V.hints; delete V.pool;
+    if (V.final && S.final.stageEnd) V.final.remain = S.final.stageEnd - Date.now();
     V.me = pid;
     if (S.phase === 'end') return V;
     if (pid !== S.ghost) {
@@ -289,6 +310,6 @@
     return V;
   }
 
-  const api = { DECKS, CATS, CAT_NAME, DIFF, HOURS, COLORS, newGame, act, viewFor, tiers };
+  const api = { DECKS, FINAL_SEC, CATS, CAT_NAME, DIFF, HOURS, COLORS, newGame, act, viewFor, tiers };
   if (typeof module !== 'undefined') module.exports = api; else root.Engine = api;
 })(this);

@@ -418,3 +418,8 @@ body.ghost-dock .game { padding-bottom: 190px; }
 .sound-ctl.in-bar span { display: none; }
 .sound-ctl.in-bar button { padding: 5px 9px; }
 @media (max-width: 980px) { .sound-ctl span { display: none; } }
+
+.final-timer { text-align: center; font-size: 22px; color: var(--paper); margin: 6px 0; font-variant-numeric: tabular-nums; }
+.final-timer b { color: var(--gold2); font-size: 28px; }
+.final-timer.low b { color: #ff7a5c; animation: pulse 1s infinite; }
+.final-wrap > .final { grid-column: auto; min-width: 0; }

@@ -177,6 +177,7 @@
     host.tick = setInterval(() => {
       const S = host.game;
       if (S && S.phase === 'psychic' && S.timerEnd && Date.now() >= S.timerEnd) { E.act(S, pid, { type: 'timeout' }); hostBroadcast(); }
+      if (S && S.phase === 'final' && S.final && S.final.stageEnd && Date.now() >= S.final.stageEnd) { E.act(S, pid, { type: 'finalTimeout' }); hostBroadcast(); }
     }, 500);
     hostBroadcast();
   }
@@ -290,6 +291,7 @@
     chatSound(msg.lobby);
     app.lobby = msg.lobby; app.V = msg.view;
     app.localEnd = msg.remaining != null ? Date.now() + msg.remaining : null;
+    app.finalEnd = msg.view && msg.view.final && msg.view.final.remain != null ? Date.now() + msg.view.final.remain : null;
     const V = app.V;
     if (V) {
       if (V.hand) app.ui.sel = app.ui.sel.filter(c => V.hand.includes(c));
@@ -406,7 +408,7 @@
           <span class="muted" style="font-size:13px">${E.DIFF[S.difficulty].label}: mỗi loại bày thêm ${E.DIFF[S.difficulty].extra} lá gây nhiễu, Oan hồn có ${E.DIFF[S.difficulty].crows} con quạ</span></div>
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Bộ lá mộng</span>
           <div class="seg">${Object.entries(E.DECKS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-deck="${k}" class="${(S.deck || 'clear') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-          <span class="muted" style="font-size:13px">${{ close: '36 lá gợi ý sát với từng nhân vật, địa điểm, hung khí', clear: '81 lá: vật thể rõ ràng + gợi ý sát (nên chọn)', mix: 'Trộn cả 3 bộ, 144 lá', abstract: '63 lá siêu thực, khó đoán nhất' }[S.deck || 'clear']}</span></div>
+          <span class="muted" style="font-size:13px">${{ close: '36 lá gợi ý sát với từng nhân vật, địa điểm, hung khí', clear: '81 lá: trộn bộ Dễ (45 lá) với bộ Rất dễ (36 lá), nên chọn', mix: 'Trộn cả 3 bộ, 144 lá', abstract: '63 lá siêu thực, khó đoán nhất' }[S.deck || 'clear']}</span></div>
         <div class="row wrap"><span style="min-width:110px">Đồng hồ cát</span>
           <div class="seg">${[[60, '1 phút'], [120, '2 phút'], [180, '3 phút'], [0, 'Không giới hạn']].map(([v, l]) => `<button ${amHost ? '' : 'disabled'} data-timer="${v}" class="${S.timerSec === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       </div>
@@ -672,7 +674,16 @@
     el.classList.toggle('low', s <= 15);
     if (s <= 10 && s > 0 && s !== tickTimer.last) { tickTimer.last = s; SFX.heartbeat(); }
   }
+  function tickFinal() {
+    const el = document.getElementById('finalTimer'); if (!el) return;
+    if (!app.finalEnd || !app.V || app.V.phase !== 'final') { el.textContent = ''; return; }
+    const s = Math.max(0, Math.ceil((app.finalEnd - Date.now()) / 1000));
+    el.innerHTML = `⏳ Lá ${app.V.final.stage}: còn <b>${s}</b> giây`;
+    el.classList.toggle('low', s <= 10);
+    if (s <= 10 && s > 0 && s !== tickFinal.last) { tickFinal.last = s; SFX.heartbeat(); }
+  }
   setInterval(tickTimer, 250);
+  setInterval(tickFinal, 250);
 
   // ---------- Giai đoạn cuối ----------
   function groupCard(V, g, opts = {}) {
@@ -715,14 +726,17 @@
       }
     } else {
       const myTier = me ? F.tiers[me.id] : null;
-      const canVote = me && myTier === F.stage && !F.votes[me.id];
+      const canVote = me && myTier === F.stage && !(me.id in F.votes);
       const myVote = me && F.votes[me.id];
+      const abstained = me && (me.id in F.votes) && !F.votes[me.id];
       const tierTxt = me ? `Linh cảm của bạn: <b>${me.level}</b>, bạn được xem <b>${myTier}</b> lá trước khi bỏ phiếu.` : 'Bạn là Oan hồn, chỉ quan sát.';
       const shared = F.cards.map((c, i) => `<div class="slot ${i === F.stage - 1 ? 'active' : ''} ${c ? once('sh' + c, 'flipin') : ''}">${c ? art(c) + '<button class="zoom-btn" data-zoom="' + c + '">⤢</button>' : '<div class="cardback">🏮</div>'}<div class="slot-lbl">Lá ${i + 1}</div></div>`).join('');
       const voted = (F.voted || []).map(id => `<span class="chip" style="border:1px solid ${V.psy.find(p => p.id === id).color}">${esc(pname(id))} đã bầu</span>`).join(' ');
-      body = `<div class="panel"><h3>Giấc mộng chung</h3><p>${tierTxt} <b>Không bàn bạc!</b></p>
+      body = `<div class="panel"><h3>Giấc mộng chung</h3><p>${tierTxt} <b>Không bàn bạc!</b> Mỗi lượt bỏ phiếu có ${E.FINAL_SEC} giây.</p>
+        ${amGhost ? `<p class="gold">Game đã bốc ngẫu nhiên hung thủ là <b>Nhóm ${F.culprit}</b> và chọn 3 lá mộng gợi ý. Bạn chỉ quan sát.</p>` : ''}
+        <div class="final-timer" id="finalTimer"></div>
         <div class="shared" style="position:relative">${shared}</div>
-        <p style="text-align:center">${canVote ? '<b class="gold">Đến lượt bạn: bấm vào nhóm bạn tin là hung thủ.</b>' : myVote ? `Bạn đã bầu Nhóm ${myVote}.` : (me ? 'Chưa đến lượt bạn bầu.' : '')}</p>
+        <p style="text-align:center">${canVote ? '<b class="gold">Đến lượt bạn: bấm vào nhóm bạn tin là hung thủ.</b>' : myVote ? `Bạn đã bầu Nhóm ${myVote}.` : abstained ? 'Bạn đã hết giờ, không bỏ phiếu.' : (me ? 'Chưa đến lượt bạn bầu, hãy xem kỹ các lá mộng.' : '')}</p>
         <div style="text-align:center;margin-bottom:10px">${voted}</div>
         <div class="groups">${F.groups.map(g => groupCard(V, g, { pick: canVote, sel: myVote === g.no || (amGhost && F.culprit === g.no) })).join('')}</div></div>`;
     }
