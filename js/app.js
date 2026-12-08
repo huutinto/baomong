@@ -84,6 +84,32 @@
     return { burst };
   })();
 
+  // ---------- Nghiêng 3D theo chuột ----------
+  (function () {
+    const root = document.documentElement;
+    let raf = 0, last = null, cur = null;
+    const fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.addEventListener('pointermove', e => { last = e; if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+    document.addEventListener('pointerleave', () => { if (cur) reset(cur); cur = null; });
+    function reset(el) { el.classList.remove('tilting'); ['--rx', '--ry'].forEach(v => el.style.removeProperty(v)); }
+    function apply() {
+      raf = 0; if (!last) return;
+      root.style.setProperty('--mx', ((last.clientX / innerWidth) - .5).toFixed(3));
+      root.style.setProperty('--my', ((last.clientY / innerHeight) - .5).toFixed(3));
+      if (!fine) return;
+      const el = last.target && last.target.closest ? last.target.closest('.tilt') : null;
+      if (cur && cur !== el) reset(cur);
+      cur = el; if (!el) return;
+      const r = el.getBoundingClientRect(), k = +(el.dataset.tilt || 1);
+      const x = (last.clientX - r.left) / r.width, y = (last.clientY - r.top) / r.height;
+      el.style.setProperty('--rx', ((.5 - y) * 18 * k).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', ((x - .5) * 22 * k).toFixed(2) + 'deg');
+      el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      el.classList.add('tilting');
+    }
+  })();
+
   // ---------- Chat ----------
   function chatAllowed() {
     const V = app.V;
@@ -290,7 +316,7 @@
     $app.innerHTML = `
     <div class="home">
       <div class="cover" style="background-image:url('${SHEET.cover}')"></div>
-      <div class="home-box">
+      <div class="home-box tilt" data-tilt=".25">
         <div class="logo">Báo Mộng</div>
         <div class="tagline">Oan hồn phủ Hội đồng · board game suy luận hợp tác</div>
         <div class="form-card">
@@ -356,7 +382,7 @@
           <span class="muted" style="font-size:13px">${E.DIFF[S.difficulty].label}: mỗi loại bày thêm ${E.DIFF[S.difficulty].extra} lá gây nhiễu, Oan hồn có ${E.DIFF[S.difficulty].crows} con quạ</span></div>
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Bộ lá mộng</span>
           <div class="seg">${Object.entries(E.DECKS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-deck="${k}" class="${(S.deck || 'clear') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-          <span class="muted" style="font-size:13px">${{ clear: '45 lá vật thể rõ ràng, dễ liên tưởng (nên chọn khi mới chơi)', mix: 'Trộn cả 2 bộ, 108 lá', abstract: '63 lá siêu thực, khó đoán hơn' }[S.deck || 'clear']}</span></div>
+          <span class="muted" style="font-size:13px">${{ close: '36 lá gợi ý sát với từng nhân vật, địa điểm, hung khí', clear: '81 lá: vật thể rõ ràng + gợi ý sát (nên chọn)', mix: 'Trộn cả 3 bộ, 144 lá', abstract: '63 lá siêu thực, khó đoán nhất' }[S.deck || 'clear']}</span></div>
         <div class="row wrap"><span style="min-width:110px">Đồng hồ cát</span>
           <div class="seg">${[[60, '1 phút'], [120, '2 phút'], [180, '3 phút'], [0, 'Không giới hạn']].map(([v, l]) => `<button ${amHost ? '' : 'disabled'} data-timer="${v}" class="${S.timerSec === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       </div>
@@ -422,7 +448,7 @@
     const gk = V.log[0] ? V.log[0].t : 0;
     const dealIdx = (V.board[cat].indexOf(id)) + E.CATS.indexOf(cat) * 4;
     const deal = once('b' + gk + id, 'deal');
-    return `<div style="${deal ? `animation-delay:${dealIdx * 45}ms` : ''}" class="${deal} bcard ${pickable ? 'pickable' : ''} ${me && me.guess === id && V.phase === 'psychic' ? 'mine' : ''} ${owner ? 'taken' : ''}" ${pickable ? `data-guess="${id}"` : ''}>
+    return `<div style="${deal ? `animation-delay:${dealIdx * 45}ms` : ''}" class="${deal} bcard tilt ${pickable ? 'pickable' : ''} ${me && me.guess === id && V.phase === 'psychic' ? 'mine' : ''} ${owner ? 'taken' : ''}" ${pickable ? `data-guess="${id}"` : ''}>
       ${art(id)}
       <div class="badges">${badges}</div>
       <button class="zoom-btn" data-zoom="${id}" title="Phóng to">⤢</button>
@@ -437,7 +463,7 @@
       if (p.found[i]) return `<div class="step done">${E.CAT_NAME[c]}<br><b>${esc(CARD[p.found[i]].name)}</b></div>`;
       return `<div class="step ${i === p.stage ? 'cur' : ''}">${E.CAT_NAME[c]}<br>${i === p.stage ? 'đang tìm' : '...'}</div>`;
     }).join('');
-    const vis = p.visions.map((v, i) => `<div class="vthumb ${v.hour === V.hour ? 'new' : ''} ${once('vt' + p.id + v.id + v.hour, 'flipin')}" style="animation-delay:${i * 60}ms" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted" style="font-size:12.5px">Chưa có giấc mộng</span>';
+    const vis = p.visions.map((v, i) => `<div class="vthumb tilt ${v.hour === V.hour ? 'new' : ''} ${once('vt' + p.id + v.id + v.hour, 'flipin')}" style="animation-delay:${i * 60}ms" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted" style="font-size:12.5px">Chưa có giấc mộng</span>';
     let guess = '';
     if (V.phase === 'psychic' && p.stage < 3) guess = p.guess ? `🕯️ Nhang cắm vào: <b>${esc(CARD[p.guess].name)}</b> ${p.locked ? '· <span class="gold">đã chốt</span>' : ''}` : '<span class="muted">Chưa cắm nhang</span>';
     else if (V.phase === 'psychic' && p.stage >= 3) guess = p.locked ? '<span class="gold">đã chốt</span>' : '';
@@ -516,7 +542,7 @@
     return `<div class="dock"><div class="dock-inner">
       <div class="grow" style="min-width:0">
         <div class="dock-note">Tay bài của Oan hồn (${V.hand.length}) · chọn lá rồi bấm "Gửi" ở khung người nhận · bấm ⤢ để xem to · bộ bài còn ${V.deckCount}</div>
-        <div class="hand">${V.hand.map((id, i) => `<div class="hcard ${app.ui.sel.includes(id) ? 'sel' : ''} ${once('h' + id, 'deal')}" style="animation-delay:${i * 50}ms" data-hand="${id}">${art(id)}<button class="zoom-btn" data-zoom="${id}">⤢</button></div>`).join('')}</div>
+        <div class="hand">${V.hand.map((id, i) => `<div class="hcard tilt ${app.ui.sel.includes(id) ? 'sel' : ''} ${once('h' + id, 'deal')}" style="animation-delay:${i * 50}ms" data-hand="${id}">${art(id)}<button class="zoom-btn" data-zoom="${id}">⤢</button></div>`).join('')}</div>
       </div>
       <div class="dock-actions">
         ${canAct ? `<div class="dock-note">Gửi ${app.ui.sel.length ? '<b class="gold">' + app.ui.sel.length + ' lá</b>' : ''} cho:</div>
@@ -536,7 +562,7 @@
     return `<div class="dock psy-dock"><div class="dock-inner">
       <div class="grow" style="min-width:0">
         <div class="dock-note">Giấc mộng của bạn · đang tìm <b class="gold">${cat}</b>${me.guess && V.phase === 'psychic' ? ` · nhang ở <b>${esc(CARD[me.guess].name)}</b>` : ''}</div>
-        <div class="hand">${me.visions.map(v => `<div class="hcard ${v.hour === V.hour ? 'newv' : ''}" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted">Chưa có giấc mộng, chờ Oan hồn...</span>'}</div>
+        <div class="hand">${me.visions.map(v => `<div class="hcard tilt ${v.hour === V.hour ? 'newv' : ''}" data-zoom="${v.id}">${art(v.id)}</div>`).join('') || '<span class="muted">Chưa có giấc mộng, chờ Oan hồn...</span>'}</div>
       </div>
     </div></div>`;
   }
@@ -563,7 +589,7 @@
   function zoomModal() {
     const id = app.ui.zoom; if (!id) return '';
     const c = CARD[id];
-    return `<div class="overlay" id="zoomOv"><div class="modal zoom-modal">${art(id)}${c.name ? `<div class="zoom-cap">${esc(c.name)}</div>${c.desc ? `<div class="muted" style="text-align:center">${esc(c.desc)}</div>` : ''}` : ''}</div></div>`;
+    return `<div class="overlay fadein" id="zoomOv"><div class="modal zoom-modal"><div class="zoom-float"><div class="tilt zoom-card" data-tilt="1.3">${art(id)}</div></div>${c.name ? `<div class="zoom-cap">${esc(c.name)}</div>${c.desc ? `<div class="muted" style="text-align:center">${esc(c.desc)}</div>` : ''}` : ''}</div></div>`;
   }
 
   function rulesModal() {
@@ -627,7 +653,7 @@
   function groupCard(V, g, opts = {}) {
     const lbl = id => `<div>${art(id)}<div class="lbl">${esc(CARD[id].name)}</div></div>`;
     const owner = V.psy.find(p => p.id === g.owner);
-    return `<div class="group ${opts.pick ? 'pick' : ''} ${opts.sel ? 'sel' : ''}" ${opts.pick ? `data-group="${g.no}"` : ''}>
+    return `<div data-tilt=".35" class="group tilt ${opts.pick ? 'pick' : ''} ${opts.sel ? 'sel' : ''}" ${opts.pick ? `data-group="${g.no}"` : ''}>
       <div class="row"><span class="gno">Nhóm ${g.no}</span><span class="grow"></span>${opts.tag || ''}</div>
       <div class="trio">${lbl(g.char)}${lbl(g.loc)}${lbl(g.weap)}</div>
       <div class="muted" style="font-size:12px;margin-top:6px">Mộng của <span style="color:${owner.color}">${esc(pname(g.owner))}</span></div>
@@ -696,7 +722,7 @@
     const F = V.final;
     return `<div class="dock"><div class="dock-inner"><div class="grow" style="min-width:0">
       <div class="dock-note">${app.ui.slot ? `Chọn lá cho ô <b class="gold">Gợi ý ${E.CAT_NAME[app.ui.slot]}</b>` : 'Bấm vào một ô gợi ý ở trên, rồi chọn lá trên tay'}</div>
-      <div class="hand">${V.hand.map(id => { const used = E.CATS.find(c => F.picks[c] === id); return `<div class="hcard ${used ? 'sel' : ''} ${app.ui.sel.includes(id) ? 'sel' : ''}" data-hand="${id}">${art(id)}${used ? `<div class="slotlbl">${E.CAT_NAME[used]}</div>` : ''}<button class="zoom-btn" data-zoom="${id}">⤢</button></div>`; }).join('')}</div></div>
+      <div class="hand">${V.hand.map(id => { const used = E.CATS.find(c => F.picks[c] === id); return `<div class="hcard tilt ${used ? 'sel' : ''} ${app.ui.sel.includes(id) ? 'sel' : ''}" data-hand="${id}">${art(id)}${used ? `<div class="slotlbl">${E.CAT_NAME[used]}</div>` : ''}<button class="zoom-btn" data-zoom="${id}">⤢</button></div>`; }).join('')}</div></div>
       <div class="dock-actions">
         <button class="btn small ghosty" id="noSlot" ${app.ui.slot ? '' : 'disabled'}>Chế độ chọn lá để đổi</button>
         <button class="btn small" id="crow" ${V.crows > 0 && app.ui.sel.length ? '' : 'disabled'}>🐦‍⬛ Quạ: đổi lá đã chọn (còn ${V.crows})</button>

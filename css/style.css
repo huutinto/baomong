@@ -46,7 +46,7 @@ h1, h2, h3 { font-family: var(--title); font-weight: 700; margin: 0; letter-spac
 
 /* ---------- Home ---------- */
 .home { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
-.home .cover { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(.9) brightness(.55); transform: scale(1.05); animation: drift 30s ease-in-out infinite alternate; }
+
 .home::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 20%, rgba(8, 6, 12, .85) 75%); pointer-events: none; }
 @keyframes drift { to { transform: scale(1.12) translate(-1%, 1%); } }
 .home-box { position: relative; z-index: 2; width: min(460px, 100%); text-align: center; }
@@ -121,7 +121,7 @@ h1, h2, h3 { font-family: var(--title); font-weight: 700; margin: 0; letter-spac
 .bcard { position: relative; border-radius: 10px; padding: 4px; background: linear-gradient(160deg, #3a2a1c, #1a1210); border: 1px solid rgba(217, 173, 85, .35); transition: transform .15s, box-shadow .2s; }
 .bcard .cname { text-align: center; font-size: 13px; padding: 5px 2px 2px; color: var(--paper); line-height: 1.25; }
 .bcard.pickable { cursor: pointer; }
-.bcard.pickable:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0, 0, 0, .6), 0 0 0 1px var(--gold); }
+
 .bcard.mine { box-shadow: 0 0 0 3px var(--gold2), 0 0 24px rgba(243, 213, 141, .55); }
 .bcard.taken { opacity: .45; filter: grayscale(.6); }
 .bcard .badges { position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; max-width: calc(100% - 16px); }
@@ -156,8 +156,8 @@ h1, h2, h3 { font-family: var(--title); font-weight: 700; margin: 0; letter-spac
 .dock-inner { max-width: 1500px; margin: 0 auto; display: flex; gap: 14px; align-items: flex-end; }
 .hand { display: flex; gap: 8px; overflow-x: auto; padding: 6px 4px 4px; flex: 1; }
 .hcard { width: 92px; flex: 0 0 auto; cursor: pointer; transition: transform .15s; position: relative; border-radius: 9px; padding: 3px; background: #2a1d16; border: 1px solid rgba(217, 173, 85, .35); }
-.hcard:hover { transform: translateY(-6px); }
-.hcard.sel { transform: translateY(-12px); box-shadow: 0 0 0 3px var(--gold2), 0 10px 26px rgba(243, 213, 141, .35); }
+
+
 .hcard .slotlbl { position: absolute; bottom: 6px; left: 6px; right: 6px; text-align: center; font-size: 11px; background: rgba(0, 0, 0, .7); border-radius: 6px; color: var(--gold2); }
 .dock-actions { display: flex; flex-direction: column; gap: 8px; min-width: 170px; }
 .dock-note { font-size: 12.5px; color: var(--muted); }
@@ -277,13 +277,13 @@ body.ghost-dock .game { padding-bottom: 190px; }
 @keyframes dockup { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes deal { 0% { opacity: 0; transform: translateY(-40px) rotate(-8deg) scale(.7); } 70% { opacity: 1; transform: translateY(4px) rotate(1deg) scale(1.03); } 100% { transform: none; } }
-.deal { animation: deal .55s cubic-bezier(.2,.9,.3,1.2) both; }
+.deal { animation: deal .55s cubic-bezier(.2,.9,.3,1.2) backwards; }
 @keyframes flipin { 0% { transform: perspective(600px) rotateY(90deg) scale(.8); opacity: 0; filter: brightness(2.5); } 60% { transform: perspective(600px) rotateY(-12deg) scale(1.05); opacity: 1; } 100% { transform: none; filter: none; } }
-.flipin { animation: flipin .7s ease-out both; }
+.flipin { animation: flipin .7s ease-out backwards; }
 @keyframes stamp { 0% { transform: translateX(-50%) rotate(-30deg) scale(3); opacity: 0; } 60% { opacity: 1; transform: translateX(-50%) rotate(-6deg) scale(.9); } 100% { transform: translateX(-50%) rotate(-8deg) scale(1); } }
 .found-mark.stamp { animation: stamp .5s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes slidein { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
-.slidein { animation: slidein .45s ease-out both; }
+.slidein { animation: slidein .45s ease-out backwards; }
 @keyframes stampin { 0% { transform: scale(2.4); opacity: 0; } 70% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1); } }
 .res-ok.stampin { display: inline-block; animation: stampin .5s .5s cubic-bezier(.3,1.5,.5,1) both; text-shadow: 0 0 12px rgba(143,224,204,.8); }
 @keyframes shake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
@@ -291,16 +291,16 @@ body.ghost-dock .game { padding-bottom: 190px; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 .fadein { animation: fadein .35s ease-out; }
 @keyframes zoomin { from { opacity: 0; transform: scale(.85) translateY(20px); } to { opacity: 1; transform: none; } }
-.zoomin { animation: zoomin .45s cubic-bezier(.2,1.2,.4,1) both; }
+.zoomin { animation: zoomin .45s cubic-bezier(.2,1.2,.4,1) backwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .6s ease-out both; }
+.rise { animation: rise .6s ease-out backwards; }
 @keyframes pulseglow { 0%,100% { box-shadow: 0 0 0 0 rgba(200,53,43,.6); } 50% { box-shadow: 0 0 0 10px rgba(200,53,43,0); } }
 .btn.pulse { animation: pulseglow 1.6s infinite; }
 @keyframes selglow { 0%,100% { box-shadow: 0 0 0 3px var(--gold2), 0 10px 26px rgba(243,213,141,.35); } 50% { box-shadow: 0 0 0 3px var(--gold2), 0 10px 40px rgba(243,213,141,.7); } }
 .hcard.sel { animation: selglow 1.4s infinite; }
 .bcard.mine { animation: selglow 1.4s infinite; }
-.bcard.pickable { transform-style: preserve-3d; }
-.bcard.pickable:hover { transform: perspective(700px) rotateX(6deg) translateY(-5px) scale(1.03); }
+
+
 .bcard .art img, .hcard .art img, .vthumb .art img { transition: filter .25s; }
 .bcard:hover .art img, .hcard:hover .art img { filter: brightness(1.12) saturate(1.1); }
 @keyframes flicker { 0%,100% { filter: brightness(1); } 40% { filter: brightness(1.35); } 70% { filter: brightness(.9); } }
@@ -308,7 +308,7 @@ body.ghost-dock .game { padding-bottom: 190px; }
 .vthumb.new .art { box-shadow: 0 0 0 2px var(--red2), 0 0 14px rgba(200,53,43,.6); }
 .cat.focus { animation: focusglow 2.4s ease-in-out infinite; }
 @keyframes focusglow { 0%,100% { box-shadow: 0 0 0 1px var(--gold), 0 0 18px rgba(217,173,85,.12); } 50% { box-shadow: 0 0 0 1px var(--gold), 0 0 34px rgba(217,173,85,.32); } }
-.slot.flipin { animation: flipin .9s ease-out both; }
+.slot.flipin { animation: flipin .9s ease-out backwards; }
 
 /* Banner chuyển lượt */
 .banner { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; pointer-events: none; background: radial-gradient(ellipse at center, rgba(8,6,12,.75), rgba(8,6,12,0) 65%); animation: bannerbg 2.6s ease forwards; }
@@ -352,3 +352,59 @@ body.ghost-dock .game { padding-bottom: 190px; }
   .quick-give { flex-direction: row; flex-wrap: wrap; }
   .dock-actions { min-width: 0; }
 }
+
+/* ================= v3: hiệu ứng 3D ================= */
+.home .cover { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: saturate(.95) brightness(.55); transform: scale(1.08) translate3d(calc(var(--mx, 0) * -36px), calc(var(--my, 0) * -24px), 0); transition: transform .4s ease-out; }
+.home { perspective: 1200px; }
+.logo { transform: translateZ(60px); text-shadow: 0 1px 0 #b8862f, 0 2px 0 #a2742a, 0 3px 0 #8b6224, 0 4px 0 #74501d, 0 5px 0 #5c3f17, 0 8px 18px rgba(0,0,0,.7), 0 0 40px rgba(200,53,43,.7); animation: logofloat 6s ease-in-out infinite; }
+@keyframes logofloat { 50% { translate: 0 -8px; } }
+.home-box.tilt { transform-style: preserve-3d; }
+
+.tilt { position: relative; transform: perspective(900px) translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .3s, filter .3s; transform-style: preserve-3d; will-change: transform; }
+.tilt.tilting { transition: transform .08s linear, box-shadow .3s; transform: perspective(900px) translateY(var(--lift, 0px)) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05) translateZ(24px); box-shadow: 0 28px 45px rgba(0,0,0,.65), 0 0 0 1px rgba(243,213,141,.55); z-index: 6; }
+.home-box.tilt.tilting, .group.tilt.tilting { transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry)); box-shadow: none; }
+.group.tilt.tilting { box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+.bcard.tilt::after, .hcard.tilt::after, .vthumb.tilt::after, .zoom-card::after, .group.tilt::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,244,210,.45), rgba(255,244,210,0) 55%),
+              linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 45%, rgba(160,230,255,.12) 50%, transparent 65%);
+  mix-blend-mode: screen;
+}
+.tilt.tilting::after { opacity: 1; }
+.bcard .cname, .badges, .zoom-btn { transform: translateZ(30px); }
+.hcard { --lift: 0px; }
+.hcard:hover { --lift: -8px; }
+.hcard.sel { --lift: -14px; }
+.hand { perspective: 900px; padding-top: 16px; }
+.hand .hcard:nth-child(odd) { animation: floaty 4.5s ease-in-out infinite; }
+.hand .hcard:nth-child(even) { animation: floaty 5.2s ease-in-out -2s infinite; }
+.hand .hcard.sel { animation: selglow 1.4s infinite, floaty 4s ease-in-out infinite; }
+@keyframes floaty { 50% { translate: 0 -4px; rotate: 0 0 1 .6deg; } }
+.cards { perspective: 1100px; }
+.cat { transform-style: preserve-3d; }
+
+/* Chia bài lật 3D */
+@keyframes deal { 0% { opacity: 0; transform: perspective(800px) translate3d(0, -70px, 160px) rotateX(50deg) rotateY(-180deg) scale(.55); filter: brightness(2.2) saturate(.3); }
+  55% { opacity: 1; transform: perspective(800px) translate3d(0, 6px, 20px) rotateX(-6deg) rotateY(12deg) scale(1.05); filter: none; }
+  100% { transform: perspective(800px); } }
+@keyframes flipin { 0% { transform: perspective(700px) rotateY(-180deg) translateZ(80px) scale(.7); opacity: 0; filter: brightness(2.5); }
+  60% { transform: perspective(700px) rotateY(14deg) translateZ(20px) scale(1.08); opacity: 1; filter: none; } 100% { transform: perspective(700px); } }
+@keyframes zoomin { from { opacity: 0; transform: perspective(1000px) rotateX(28deg) translateY(40px) scale(.85); } to { opacity: 1; transform: perspective(1000px); } }
+
+/* Phóng to lá bài: lơ lửng xoay nhẹ */
+.zoom-float { animation: spin3d 7s ease-in-out infinite alternate; transform-style: preserve-3d; }
+@keyframes spin3d { from { transform: perspective(1200px) rotateY(-9deg) rotateX(3deg); } to { transform: perspective(1200px) rotateY(9deg) rotateX(-3deg); } }
+.zoom-card { border-radius: 10px; box-shadow: 0 40px 80px rgba(0,0,0,.8), 0 0 60px rgba(217,173,85,.25); }
+.zoom-card .art { border: 2px solid var(--gold); }
+
+/* Banner 3D */
+@keyframes bannerin { 0% { opacity: 0; transform: perspective(900px) rotateX(70deg) translateZ(-200px); filter: blur(8px); }
+  18% { opacity: 1; transform: perspective(900px) rotateX(0) translateZ(0); filter: none; } 75% { opacity: 1; }
+  100% { opacity: 0; transform: perspective(900px) rotateX(-30deg) translateZ(120px); filter: blur(4px); } }
+.banner-t { text-shadow: 0 1px 0 #b8862f, 0 2px 0 #a2742a, 0 3px 0 #8b6224, 0 4px 0 #74501d, 0 6px 0 #4a1010, 0 10px 30px rgba(0,0,0,.8), 0 0 40px rgba(200,53,43,.9); }
+
+/* Topbar & panel có chiều sâu */
+.topbar, .cat, .psy, .chat-box, .panel, .modal { box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,235,190,.06); }
+.incense.now::after { content: ''; position: absolute; left: 50%; top: -5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px #ff9d3c; animation: flicker 1s infinite; }
+.slot .cardback { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: perspective(600px) rotateY(10deg) scale(1.03); box-shadow: 0 0 30px rgba(217,173,85,.35); } }

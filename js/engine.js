@@ -2,7 +2,8 @@
 (function (root) {
   const CATS = ['char', 'loc', 'weap'];
   const CAT_NAME = { char: 'Nhân vật', loc: 'Địa điểm', weap: 'Hung khí' };
-  const DECKS = { clear: 'Dễ hiểu', mix: 'Trộn', abstract: 'Trừu tượng' };
+  const DECKS = { close: 'Rất dễ', clear: 'Dễ hiểu', mix: 'Trộn tất cả', abstract: 'Trừu tượng' };
+  const DECK_SETS = { close: ['close'], clear: ['clear', 'close'], mix: ['clear', 'close', 'abstract'], abstract: ['abstract'] };
   const DIFF = {
     easy: { label: 'Dễ', extra: 1, crows: 3 },
     normal: { label: 'Vừa', extra: 2, crows: 2 },
@@ -48,7 +49,7 @@
       ghost: ghostId,
       psy: psychics.map((p, i) => ({ id: p.id, color: COLORS[i % COLORS.length], stage: 0, found: [], visions: [], level: 0, guess: null, locked: false, yes: T, no: T, given: false })),
       bets: {}, board, assign,
-      deck: shuffle(data.vision.filter(v => opts.deck === 'mix' || (v.set || 'abstract') === (opts.deck || 'clear')).map(v => v.id)), discard: [], hand: [],
+      deck: shuffle(data.vision.filter(v => (DECK_SETS[opts.deck] || DECK_SETS.clear).includes(v.set || 'abstract')).map(v => v.id)), discard: [], hand: [],
       crows: DIFF[diff].crows, results: null, final: null, log: [],
     };
     draw(S);
