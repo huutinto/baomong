@@ -2,6 +2,7 @@
 (function (root) {
   const CATS = ['char', 'loc', 'weap'];
   const CAT_NAME = { char: 'Nhân vật', loc: 'Địa điểm', weap: 'Hung khí' };
+  const BOARDS = { few: 'Ít', mid: 'Vừa', many: 'Nhiều' };
   const DECKS = { close: 'Rất dễ', clear: 'Dễ + Rất dễ', mix: 'Trộn tất cả', abstract: 'Trừu tượng' };
   const FINAL_SEC = 60;
   const DECK_SETS = { close: ['close'], clear: ['clear', 'close'], mix: ['clear', 'close', 'abstract'], abstract: ['abstract'] };
@@ -34,7 +35,8 @@
     const psychics = players.filter(p => p.id !== ghostId);
     const n = psychics.length;
     if (n < 1) throw new Error('Cần ít nhất 1 Người đọc mộng');
-    const k = Math.min(n + DIFF[diff].extra, data.char.length);
+    const more = { few: 0, mid: 4, many: 8 }[opts.board || 'many'] || 0;
+    const k = Math.min(n + DIFF[diff].extra + more, data.char.length, data.loc.length, data.weap.length);
     const board = {}, assign = {};
     psychics.forEach(p => assign[p.id] = {});
     CATS.forEach(c => {
@@ -310,6 +312,6 @@
     return V;
   }
 
-  const api = { DECKS, FINAL_SEC, CATS, CAT_NAME, DIFF, HOURS, COLORS, newGame, act, viewFor, tiers };
+  const api = { BOARDS, DECKS, FINAL_SEC, CATS, CAT_NAME, DIFF, HOURS, COLORS, newGame, act, viewFor, tiers };
   if (typeof module !== 'undefined') module.exports = api; else root.Engine = api;
 })(this);

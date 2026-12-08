@@ -158,8 +158,8 @@
   function hostLoad(code) { try { const s = JSON.parse(localStorage.getItem('bm-host-' + code)); if (s && Date.now() - s.t < 6 * 3600e3) return s; } catch (e) { } return null; }
 
   function startHost(code, restore) {
-    host = { code, players: [], settings: { difficulty: 'normal', timerSec: 120, ghostId: pid, deck: 'clear' }, game: null, hostId: pid, chat: [] };
-    if (restore) { host.players = restore.players.map(p => ({ ...p, connId: null, online: p.id === pid })); host.settings = Object.assign({ deck: 'clear' }, restore.settings); host.game = restore.game; host.chat = restore.chat || []; }
+    host = { code, players: [], settings: { difficulty: 'normal', timerSec: 120, ghostId: pid, deck: 'clear', board: 'many' }, game: null, hostId: pid, chat: [] };
+    if (restore) { host.players = restore.players.map(p => ({ ...p, connId: null, online: p.id === pid })); host.settings = Object.assign({ deck: 'clear', board: 'many' }, restore.settings); host.game = restore.game; host.chat = restore.chat || []; }
     else host.players.push({ id: pid, name: app.name, connId: null, online: true });
     const me = host.players.find(p => p.id === pid); if (me) me.online = true;
     app.isHost = true; app.code = code; app.screen = 'room';
@@ -224,13 +224,14 @@
       if (!host.game) host.players = host.players.filter(p => p.id !== who);
     } else if (a.type === 'kick' && who === host.hostId && !host.game) {
       host.players = host.players.filter(p => p.id !== a.id || p.id === host.hostId);
-    } else if (['setGhost', 'setDiff', 'setTimer', 'setDeck', 'start', 'toLobby', 'randomGhost'].includes(a.type)) {
+    } else if (['setGhost', 'setDiff', 'setTimer', 'setDeck', 'setBoard', 'start', 'toLobby', 'randomGhost'].includes(a.type)) {
       if (who !== host.hostId) err = 'Chỉ chủ phòng mới chỉnh được';
       else if (a.type === 'setGhost') host.settings.ghostId = a.id;
       else if (a.type === 'randomGhost') host.settings.ghostId = host.players[Math.floor(Math.random() * host.players.length)].id;
       else if (a.type === 'setDiff') host.settings.difficulty = a.v;
       else if (a.type === 'setTimer') host.settings.timerSec = a.v;
       else if (a.type === 'setDeck' && E.DECKS[a.v]) host.settings.deck = a.v;
+      else if (a.type === 'setBoard' && E.BOARDS[a.v]) host.settings.board = a.v;
       else if (a.type === 'toLobby') host.game = null;
       else if (a.type === 'start') {
         if (host.players.length < 2) err = 'Cần ít nhất 2 người (1 Oan hồn + 1 Người đọc mộng)';
@@ -406,9 +407,12 @@
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Độ khó</span>
           <div class="seg">${Object.entries(E.DIFF).map(([k, d]) => `<button ${amHost ? '' : 'disabled'} data-diff="${k}" class="${S.difficulty === k ? 'on' : ''}">${d.label}</button>`).join('')}</div>
           <span class="muted" style="font-size:13px">${E.DIFF[S.difficulty].label}: mỗi loại bày thêm ${E.DIFF[S.difficulty].extra} lá gây nhiễu, Oan hồn có ${E.DIFF[S.difficulty].crows} con quạ</span></div>
+        <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Số lá trên bàn</span>
+          <div class="seg">${Object.entries(E.BOARDS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-board="${k}" class="${(S.board || 'many') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+          <span class="muted" style="font-size:13px">Mỗi loại bày ${Math.min(20, L.players.length - 1 + E.DIFF[S.difficulty].extra + ({ few: 0, mid: 4, many: 8 }[S.board || 'many']))} / 20 lá</span></div>
         <div class="row wrap" style="margin-bottom:12px"><span style="min-width:110px">Bộ lá mộng</span>
           <div class="seg">${Object.entries(E.DECKS).map(([k, l]) => `<button ${amHost ? '' : 'disabled'} data-deck="${k}" class="${(S.deck || 'clear') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-          <span class="muted" style="font-size:13px">${{ close: '36 lá gợi ý sát với từng nhân vật, địa điểm, hung khí', clear: '81 lá: trộn bộ Dễ (45 lá) với bộ Rất dễ (36 lá), nên chọn', mix: 'Trộn cả 3 bộ, 144 lá', abstract: '63 lá siêu thực, khó đoán nhất' }[S.deck || 'clear']}</span></div>
+          <span class="muted" style="font-size:13px">${{ close: '60 lá, mỗi lá gợi ý thẳng 1 nhân vật, địa điểm hoặc hung khí', clear: '108 lá: trộn bộ Dễ (48 lá) với bộ Rất dễ (60 lá), nên chọn', mix: 'Trộn cả 3 bộ, 171 lá', abstract: '63 lá siêu thực, khó đoán nhất' }[S.deck || 'clear']}</span></div>
         <div class="row wrap"><span style="min-width:110px">Đồng hồ cát</span>
           <div class="seg">${[[60, '1 phút'], [120, '2 phút'], [180, '3 phút'], [0, 'Không giới hạn']].map(([v, l]) => `<button ${amHost ? '' : 'disabled'} data-timer="${v}" class="${S.timerSec === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       </div>
@@ -418,6 +422,7 @@
         <button class="btn ghosty" id="leave">Rời phòng</button>
       </div>
     </div><div class="lobby-chat">${chatBox()}</div></div>${chatFab()}${rulesModal()}`;
+    $app.querySelectorAll('[data-board]').forEach(b => b.onclick = () => send({ type: 'setBoard', v: b.dataset.board }));
     $app.querySelectorAll('[data-deck]').forEach(b => b.onclick = () => send({ type: 'setDeck', v: b.dataset.deck }));
     bindChat();
     document.getElementById('copy').onclick = () => { if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ title: 'Báo Mộng', text: 'Vào phòng ' + L.code + ' chơi Báo Mộng nè', url: link }).catch(() => { }); return; } navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Đã sao chép link mời')).catch(() => prompt('Link mời:', link)); };

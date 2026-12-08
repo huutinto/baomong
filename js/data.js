@@ -156,6 +156,60 @@ window.GAME_DATA = {
    "local": "assets/cl4.png",
    "w": 1360,
    "h": 2048
+  },
+  "char4": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112807_f64ba216-0b73-49a5-9540-c10e47c80197.png",
+   "local": "assets/char4.png",
+   "w": 1360,
+   "h": 2048
+  },
+  "char5": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112812_df27a3d5-ce88-448a-bbb3-88c42aa647ad.png",
+   "local": "assets/char5.png",
+   "w": 1360,
+   "h": 2048
+  },
+  "loc4": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112810_2702bba4-bc70-4383-bf9c-692f794286f5.png",
+   "local": "assets/loc4.png",
+   "w": 2048,
+   "h": 1360
+  },
+  "loc5": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112811_cbe7d1a2-4ffe-4124-b97b-e8b5a29d9216.png",
+   "local": "assets/loc5.png",
+   "w": 2048,
+   "h": 1360
+  },
+  "weap4": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112908_3479eead-9f66-43f1-b998-95e1876e667f.png",
+   "local": "assets/weap4.png",
+   "w": 2048,
+   "h": 2048
+  },
+  "weap5": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112907_ceaebf27-868d-415d-813f-362f5df5022d.png",
+   "local": "assets/weap5.png",
+   "w": 2048,
+   "h": 2048
+  },
+  "cl5": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_113003_b791861f-4425-4019-82e0-55418c40ff28.png",
+   "local": "assets/cl5.png",
+   "w": 1360,
+   "h": 2048
+  },
+  "cl6": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_112904_eeedaa99-d2cd-45e5-a662-7e62a71304b4.png",
+   "local": "assets/cl6.png",
+   "w": 1360,
+   "h": 2048
+  },
+  "cl7": {
+   "remote": "https://d8j0ntlcm91z4.cloudfront.net/user_3KZx9kiRmi1On3In5gMA2lDc2Ai/hf_20261208_113002_76af91b2-4b27-4b4a-b36b-ff21512e3751.png",
+   "local": "assets/cl7.png",
+   "w": 1360,
+   "h": 2048
   }
  },
  "char": [
@@ -338,6 +392,126 @@ window.GAME_DATA = {
     0.5065,
     0.9925
    ]
+  },
+  {
+   "id": "c12",
+   "name": "Quan Tây đồn trưởng",
+   "sheet": "char4",
+   "n": 2,
+   "col": 0,
+   "row": 0,
+   "box": [
+    0.006,
+    0.4918,
+    0.006,
+    0.4925
+   ],
+   "desc": "Viên quan Pháp nghiêm khắc ở đồn"
+  },
+  {
+   "id": "c13",
+   "name": "Cô đào Nguyệt",
+   "sheet": "char4",
+   "n": 2,
+   "col": 1,
+   "row": 0,
+   "box": [
+    0.5075,
+    0.9933,
+    0.006,
+    0.4925
+   ],
+   "desc": "Ả đào ca trù, giọng hát mê hoặc"
+  },
+  {
+   "id": "c14",
+   "name": "Chú Tư tiệm thuốc",
+   "sheet": "char4",
+   "n": 2,
+   "col": 0,
+   "row": 1,
+   "box": [
+    0.006,
+    0.4918,
+    0.507,
+    0.9935
+   ],
+   "desc": "Chủ tiệm thuốc bắc người Hoa"
+  },
+  {
+   "id": "c15",
+   "name": "Sư trụ trì",
+   "sheet": "char4",
+   "n": 2,
+   "col": 1,
+   "row": 1,
+   "box": [
+    0.5075,
+    0.9933,
+    0.507,
+    0.9935
+   ],
+   "desc": "Vị sư già ở chùa làng"
+  },
+  {
+   "id": "c16",
+   "name": "Bà Sáu bán nước",
+   "sheet": "char5",
+   "n": 2,
+   "col": 0,
+   "row": 0,
+   "box": [
+    0.0067,
+    0.4925,
+    0.006,
+    0.493
+   ],
+   "desc": "Bán nước chè đầu ngõ, nghe hết chuyện làng"
+  },
+  {
+   "id": "c17",
+   "name": "Thằng hầu Tí",
+   "sheet": "char5",
+   "n": 2,
+   "col": 1,
+   "row": 0,
+   "box": [
+    0.5067,
+    0.9933,
+    0.006,
+    0.493
+   ],
+   "desc": "Đứa ở nhỏ tuổi, chạy việc trong phủ"
+  },
+  {
+   "id": "c18",
+   "name": "Cụ Đồ xem quẻ",
+   "sheet": "char5",
+   "n": 2,
+   "col": 0,
+   "row": 1,
+   "box": [
+    0.0067,
+    0.4925,
+    0.5065,
+    0.9935
+   ],
+   "desc": "Thầy bói gieo quẻ thẻ tre"
+  },
+  {
+   "id": "c19",
+   "name": "Bà mối Hai",
+   "sheet": "char5",
+   "n": 2,
+   "col": 1,
+   "row": 1,
+   "box": [
+    0.5067,
+    0.9933,
+    0.5065,
+    0.9935
+   ],
+   "desc": "Bà mối se duyên cho cả làng"
   }
  ],
  "loc": [
@@ -504,6 +678,118 @@ window.GAME_DATA = {
    "row": 1,
    "box": [
     0.507,
+    0.9935,
+    0.5067,
+    0.9933
+   ]
+  },
+  {
+   "id": "l12",
+   "name": "Chùa làng",
+   "sheet": "loc4",
+   "n": 2,
+   "col": 0,
+   "row": 0,
+   "box": [
+    0.006,
+    0.4925,
+    0.006,
+    0.4918
+   ]
+  },
+  {
+   "id": "l13",
+   "name": "Cây đa đầu làng",
+   "sheet": "loc4",
+   "n": 2,
+   "col": 1,
+   "row": 0,
+   "box": [
+    0.507,
+    0.9935,
+    0.006,
+    0.4918
+   ]
+  },
+  {
+   "id": "l14",
+   "name": "Chợ phiên",
+   "sheet": "loc4",
+   "n": 2,
+   "col": 0,
+   "row": 1,
+   "box": [
+    0.006,
+    0.4925,
+    0.5067,
+    0.9933
+   ]
+  },
+  {
+   "id": "l15",
+   "name": "Tiệm cầm đồ",
+   "sheet": "loc4",
+   "n": 2,
+   "col": 1,
+   "row": 1,
+   "box": [
+    0.507,
+    0.9935,
+    0.5067,
+    0.9933
+   ]
+  },
+  {
+   "id": "l16",
+   "name": "Rạp hát",
+   "sheet": "loc5",
+   "n": 2,
+   "col": 0,
+   "row": 0,
+   "box": [
+    0.006,
+    0.493,
+    0.006,
+    0.4918
+   ]
+  },
+  {
+   "id": "l17",
+   "name": "Thủy đình",
+   "sheet": "loc5",
+   "n": 2,
+   "col": 1,
+   "row": 0,
+   "box": [
+    0.5065,
+    0.9935,
+    0.006,
+    0.4918
+   ]
+  },
+  {
+   "id": "l18",
+   "name": "Lò gạch",
+   "sheet": "loc5",
+   "n": 2,
+   "col": 0,
+   "row": 1,
+   "box": [
+    0.006,
+    0.493,
+    0.5067,
+    0.9933
+   ]
+  },
+  {
+   "id": "l19",
+   "name": "Cầu khỉ",
+   "sheet": "loc5",
+   "n": 2,
+   "col": 1,
+   "row": 1,
+   "box": [
+    0.5065,
     0.9935,
     0.5067,
     0.9933
@@ -677,6 +963,118 @@ window.GAME_DATA = {
     0.992,
     0.5075,
     0.992
+   ]
+  },
+  {
+   "id": "w12",
+   "name": "Súng kíp",
+   "sheet": "weap4",
+   "n": 2,
+   "col": 0,
+   "row": 0,
+   "box": [
+    0.006,
+    0.4925,
+    0.006,
+    0.4925
+   ]
+  },
+  {
+   "id": "w13",
+   "name": "Liềm cắt lúa",
+   "sheet": "weap4",
+   "n": 2,
+   "col": 1,
+   "row": 0,
+   "box": [
+    0.507,
+    0.9935,
+    0.006,
+    0.4925
+   ]
+  },
+  {
+   "id": "w14",
+   "name": "Bình vôi",
+   "sheet": "weap4",
+   "n": 2,
+   "col": 0,
+   "row": 1,
+   "box": [
+    0.006,
+    0.4925,
+    0.5065,
+    0.9935
+   ]
+  },
+  {
+   "id": "w15",
+   "name": "Gối thêu",
+   "sheet": "weap4",
+   "n": 2,
+   "col": 1,
+   "row": 1,
+   "box": [
+    0.507,
+    0.9935,
+    0.5065,
+    0.9935
+   ]
+  },
+  {
+   "id": "w16",
+   "name": "Thạch tín",
+   "sheet": "weap5",
+   "n": 2,
+   "col": 0,
+   "row": 0,
+   "box": [
+    0.0065,
+    0.493,
+    0.0065,
+    0.493
+   ]
+  },
+  {
+   "id": "w17",
+   "name": "Roi mây",
+   "sheet": "weap5",
+   "n": 2,
+   "col": 1,
+   "row": 0,
+   "box": [
+    0.507,
+    0.9935,
+    0.0065,
+    0.493
+   ]
+  },
+  {
+   "id": "w18",
+   "name": "Đèn dầu",
+   "sheet": "weap5",
+   "n": 2,
+   "col": 0,
+   "row": 1,
+   "box": [
+    0.0065,
+    0.493,
+    0.5065,
+    0.9935
+   ]
+  },
+  {
+   "id": "w19",
+   "name": "Ấm trà độc",
+   "sheet": "weap5",
+   "n": 2,
+   "col": 1,
+   "row": 1,
+   "box": [
+    0.507,
+    0.9935,
+    0.5065,
+    0.9935
    ]
   }
  ],
@@ -2732,6 +3130,408 @@ window.GAME_DATA = {
     0.9925
    ],
    "hint": "w11"
+  },
+  {
+   "id": "v144",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 0,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.0075,
+    0.3256,
+    0.007,
+    0.3265
+   ],
+   "hint": "c12"
+  },
+  {
+   "id": "v145",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 1,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6587,
+    0.007,
+    0.3265
+   ],
+   "hint": "c13"
+  },
+  {
+   "id": "v146",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 2,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.6729,
+    0.9918,
+    0.007,
+    0.3265
+   ],
+   "hint": "c14"
+  },
+  {
+   "id": "v147",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 0,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.0075,
+    0.3256,
+    0.34,
+    0.6595
+   ],
+   "hint": "c15"
+  },
+  {
+   "id": "v148",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 1,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6587,
+    0.34,
+    0.6595
+   ],
+   "hint": "c16"
+  },
+  {
+   "id": "v149",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 2,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.6729,
+    0.9918,
+    0.34,
+    0.6595
+   ],
+   "hint": "c17"
+  },
+  {
+   "id": "v150",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 0,
+   "row": 2,
+   "set": "close",
+   "box": [
+    0.0075,
+    0.3256,
+    0.673,
+    0.9925
+   ],
+   "hint": "c18"
+  },
+  {
+   "id": "v151",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 1,
+   "row": 2,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6587,
+    0.673,
+    0.9925
+   ],
+   "hint": "c19"
+  },
+  {
+   "id": "v152",
+   "sheet": "cl5",
+   "n": 3,
+   "col": 2,
+   "row": 2,
+   "set": "close",
+   "box": [
+    0.6729,
+    0.9918,
+    0.673,
+    0.9925
+   ],
+   "hint": "l12"
+  },
+  {
+   "id": "v153",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 0,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.006,
+    0.3249,
+    0.006,
+    0.3255
+   ],
+   "hint": "l13"
+  },
+  {
+   "id": "v154",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 1,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6587,
+    0.006,
+    0.3255
+   ],
+   "hint": "l14"
+  },
+  {
+   "id": "v155",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 2,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.6736,
+    0.9933,
+    0.006,
+    0.3255
+   ],
+   "hint": "l15"
+  },
+  {
+   "id": "v156",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 0,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.006,
+    0.3249,
+    0.3395,
+    0.6586
+   ],
+   "hint": "l16"
+  },
+  {
+   "id": "v157",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 1,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6587,
+    0.3395,
+    0.6586
+   ],
+   "hint": "l17"
+  },
+  {
+   "id": "v158",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 2,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.6736,
+    0.9933,
+    0.3395,
+    0.6586
+   ],
+   "hint": "l18"
+  },
+  {
+   "id": "v159",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 0,
+   "row": 2,
+   "set": "close",
+   "box": [
+    0.006,
+    0.3249,
+    0.6725,
+    0.9935
+   ],
+   "hint": "l19"
+  },
+  {
+   "id": "v160",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 1,
+   "row": 2,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6587,
+    0.6725,
+    0.9935
+   ],
+   "hint": "w12"
+  },
+  {
+   "id": "v161",
+   "sheet": "cl6",
+   "n": 3,
+   "col": 2,
+   "row": 2,
+   "set": "close",
+   "box": [
+    0.6736,
+    0.9933,
+    0.6725,
+    0.9935
+   ],
+   "hint": "w13"
+  },
+  {
+   "id": "v162",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 0,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.0067,
+    0.3256,
+    0.0065,
+    0.3251
+   ],
+   "hint": "w14"
+  },
+  {
+   "id": "v163",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 1,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6594,
+    0.0065,
+    0.3251
+   ],
+   "hint": "w15"
+  },
+  {
+   "id": "v164",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 2,
+   "row": 0,
+   "set": "close",
+   "box": [
+    0.6729,
+    0.9925,
+    0.0065,
+    0.3251
+   ],
+   "hint": "w16"
+  },
+  {
+   "id": "v165",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 0,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.0067,
+    0.3256,
+    0.3385,
+    0.6586
+   ],
+   "hint": "w17"
+  },
+  {
+   "id": "v166",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 1,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.3398,
+    0.6594,
+    0.3385,
+    0.6586
+   ],
+   "hint": "w18"
+  },
+  {
+   "id": "v167",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 2,
+   "row": 1,
+   "set": "close",
+   "box": [
+    0.6729,
+    0.9925,
+    0.3385,
+    0.6586
+   ],
+   "hint": "w19"
+  },
+  {
+   "id": "v168",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 0,
+   "row": 2,
+   "set": "clear",
+   "box": [
+    0.0067,
+    0.3256,
+    0.672,
+    0.993
+   ]
+  },
+  {
+   "id": "v169",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 1,
+   "row": 2,
+   "set": "clear",
+   "box": [
+    0.3398,
+    0.6594,
+    0.672,
+    0.993
+   ]
+  },
+  {
+   "id": "v170",
+   "sheet": "cl7",
+   "n": 3,
+   "col": 2,
+   "row": 2,
+   "set": "clear",
+   "box": [
+    0.6729,
+    0.9925,
+    0.672,
+    0.993
+   ]
   }
  ]
 };
