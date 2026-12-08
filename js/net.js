@@ -38,6 +38,11 @@
       c.on('error', () => { });
       c.on('message', (topic, buf) => { try { onMsg(topic, JSON.parse(buf.toString())); } catch (e) { } });
     });
+    // Điện thoại tạm dừng trang khi chuyển app. Quay lại thì nối lại ngay, không chờ.
+    const wake = () => { if (document.visibilityState === 'visible') clients.forEach(c => { if (!c.connected && !c.disconnecting) { try { c.reconnect(); } catch (e) { } } }); };
+    document.addEventListener('visibilitychange', wake);
+    window.addEventListener('online', wake);
+    window.addEventListener('pageshow', wake);
     return {
       sub(t) { subs.add(t); clients.forEach(c => c.connected && c.subscribe(t, { qos: 0 })); },
       pub(t, payload) { const s = JSON.stringify(payload); clients.forEach(c => c.connected && c.publish(t, s, { qos: 0 })); },
@@ -66,7 +71,8 @@
       else if (p.kind === 'msg') { conns.add(p.from); h.onMessage(p.from, p.msg); }
       else if (p.kind === 'close') { conns.delete(p.from); h.onClose && h.onClose(p.from); }
     }, (st, n) => {
-      if (st === 'ok' && !ready) { ready = true; h.onReady && h.onReady(); bus.pub(base + '/all', { mid: rid(), room: code, to: 'all', kind: 'hostup' }); }
+      if (st === 'ok') { bus.pub(base + '/all', { mid: rid(), room: code, to: 'all', kind: 'hostup' }); }
+      if (st === 'ok' && !ready) { ready = true; h.onReady && h.onReady(); }
       else if (st === 'nolib') h.onError && h.onError('Không tải được thư viện kết nối. Kiểm tra mạng rồi tải lại trang.');
       else if (st === 'down') h.onStatus && h.onStatus('Mất kết nối mạng, đang thử lại...');
       else if (st === 'ok') h.onStatus && h.onStatus('');
@@ -82,12 +88,12 @@
   function join(code, h) {
     const base = PREFIX + code;
     const me = rid();
-    let opened = false, gotAny = false, timer = null;
+    let opened = false, gotAny = false, timer = null, tries = 0;
     const bus = makeBus((topic, p) => {
       if (isLocal && p.room !== code) return;
       if (p.to === me && p.kind === 'opened') { gotAny = true; if (!opened) { opened = true; h.onOpen(); } }
       else if (p.to === me && p.kind === 'msg') { gotAny = true; h.onMessage(p.msg); }
-      else if (p.to === 'all' && p.kind === 'hostup' && opened) { opened = false; knock(); } // chủ phòng vừa mở lại
+      else if (p.to === 'all' && p.kind === 'hostup') { opened = false; tries = 0; knock(); } // chủ phòng vừa mở lại / nối lại
     }, (st) => {
       if (st === 'ok') knock();
       else if (st === 'nolib') h.onError && h.onError('Không tải được thư viện kết nối. Kiểm tra mạng rồi tải lại trang.');
@@ -95,13 +101,12 @@
     });
     bus.sub(base + '/c/' + me);
     bus.sub(base + '/all');
-    let tries = 0;
     function knock() {
       clearTimeout(timer);
       if (opened) return;
       bus.pub(base + '/host', { mid: rid(), room: code, to: 'host', from: me, kind: 'open' });
       tries++;
-      if (tries === 12 && !gotAny) h.onStatus && h.onStatus('Chưa thấy phòng ' + code + '. Kiểm tra mã phòng, hoặc chủ phòng còn mở game không.');
+      if (tries === 8 && !gotAny) h.onStatus && h.onStatus('Đang chờ chủ phòng ' + code + '... Nếu chủ phòng dùng điện thoại, nhờ họ mở lại trang game (đừng để ở app khác). Bạn cứ để nguyên trang này, sẽ tự vào khi chủ phòng quay lại.');
       timer = setTimeout(knock, 1500);
     }
     window.addEventListener('beforeunload', () => bus.pub(base + '/host', { mid: rid(), room: code, to: 'host', from: me, kind: 'close' }));

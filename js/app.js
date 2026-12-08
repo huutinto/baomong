@@ -217,6 +217,7 @@
       <div class="code-box"><span class="muted">Mã phòng</span><span class="code">${esc(L.code)}</span>
         <button class="btn small" id="copy">Sao chép link mời</button></div>
       ${app.status ? `<p class="gold">${esc(app.status)}</p>` : ''}
+      ${amHost ? `<p class="muted" style="font-size:13.5px">📌 Bạn là chủ phòng: cả ván chơi chạy trên máy bạn. Nếu dùng điện thoại, sau khi gửi link xong hãy <b>quay lại ngay trang này</b> và giữ màn hình sáng. Rời trang lâu thì phòng sẽ tạm ngưng, quay lại là chạy tiếp.</p>` : ''}
       <div class="panel">
         <h3>Người chơi (${L.players.length}/7)</h3>
         <div class="plist">
@@ -245,7 +246,7 @@
         <button class="btn ghosty" id="leave">Rời phòng</button>
       </div>
     </div>${rulesModal()}`;
-    document.getElementById('copy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Đã sao chép link mời')).catch(() => prompt('Link mời:', link)); };
+    document.getElementById('copy').onclick = () => { if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ title: 'Báo Mộng', text: 'Vào phòng ' + L.code + ' chơi Báo Mộng nè', url: link }).catch(() => { }); return; } navigator.clipboard && navigator.clipboard.writeText(link).then(() => toast('Đã sao chép link mời')).catch(() => prompt('Link mời:', link)); };
     $app.querySelectorAll('[data-ghost]').forEach(b => b.onclick = () => send({ type: 'setGhost', id: b.dataset.ghost }));
     $app.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => send({ type: 'kick', id: b.dataset.kick }));
     $app.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => send({ type: 'setDiff', v: b.dataset.diff }));
